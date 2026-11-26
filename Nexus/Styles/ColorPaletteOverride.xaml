@@ -1,85 +1,86 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- NEXUS Industrial Theme - Material Color System -->
+    <!-- Nexus brand palette (Material roles). Studio's Themes tab edits these roles; Nexus surfaces,
+         text and borders alias them in NexusTheme.xaml. Kept in sync with ColorPaletteOverride.json. -->
     <ResourceDictionary.ThemeDictionaries>
 
-        <!-- Dark Theme (Primary). Keyed "Default" so ThemeResource resolves in Style setters. -->
+        <!-- Dark: the original near-black console. Keyed "Default" so it is the fallback theme. -->
         <ResourceDictionary x:Key="Default">
             <Color x:Key="PrimaryColor">#4ade80</Color>
             <Color x:Key="OnPrimaryColor">#0a0a0b</Color>
-            <Color x:Key="PrimaryContainerColor">#18181b</Color>
-            <Color x:Key="OnPrimaryContainerColor">#4ade80</Color>
+            <Color x:Key="PrimaryContainerColor">#14321f</Color>
+            <Color x:Key="OnPrimaryContainerColor">#86efac</Color>
 
             <Color x:Key="SecondaryColor">#60a5fa</Color>
             <Color x:Key="OnSecondaryColor">#0a0a0b</Color>
-            <Color x:Key="SecondaryContainerColor">#18181b</Color>
-            <Color x:Key="OnSecondaryContainerColor">#60a5fa</Color>
+            <Color x:Key="SecondaryContainerColor">#172a46</Color>
+            <Color x:Key="OnSecondaryContainerColor">#bfdbfe</Color>
 
             <Color x:Key="TertiaryColor">#fbbf24</Color>
             <Color x:Key="OnTertiaryColor">#0a0a0b</Color>
-            <Color x:Key="TertiaryContainerColor">#18181b</Color>
-            <Color x:Key="OnTertiaryContainerColor">#fbbf24</Color>
+            <Color x:Key="TertiaryContainerColor">#3a2a06</Color>
+            <Color x:Key="OnTertiaryContainerColor">#fde68a</Color>
 
             <Color x:Key="ErrorColor">#f87171</Color>
             <Color x:Key="OnErrorColor">#0a0a0b</Color>
-            <Color x:Key="ErrorContainerColor">#18181b</Color>
-            <Color x:Key="OnErrorContainerColor">#f87171</Color>
+            <Color x:Key="ErrorContainerColor">#3b1414</Color>
+            <Color x:Key="OnErrorContainerColor">#fecaca</Color>
 
-            <Color x:Key="BackgroundColor">#0a0a0b</Color>
+            <Color x:Key="BackgroundColor">#060607</Color>
             <Color x:Key="OnBackgroundColor">#fafafa</Color>
 
-            <Color x:Key="SurfaceColor">#111113</Color>
+            <Color x:Key="SurfaceColor">#1a1a1f</Color>
             <Color x:Key="OnSurfaceColor">#fafafa</Color>
-            <Color x:Key="SurfaceVariantColor">#18181b</Color>
+            <Color x:Key="SurfaceVariantColor">#222227</Color>
             <Color x:Key="OnSurfaceVariantColor">#a1a1aa</Color>
 
-            <Color x:Key="OutlineColor">#27272a</Color>
-            <Color x:Key="OutlineVariantColor">#3f3f46</Color>
+            <Color x:Key="OutlineColor">#47474f</Color>
+            <Color x:Key="OutlineVariantColor">#2e2e34</Color>
 
             <Color x:Key="SurfaceInverseColor">#fafafa</Color>
             <Color x:Key="OnSurfaceInverseColor">#0a0a0b</Color>
-            <Color x:Key="PrimaryInverseColor">#4ade80</Color>
+            <Color x:Key="PrimaryInverseColor">#136c36</Color>
             <Color x:Key="SurfaceTintColor">#4ade80</Color>
         </ResourceDictionary>
 
-        <!-- Light Theme -->
+        <!-- Light: steel-grey light console; accents darkened for AA contrast on light surfaces. -->
         <ResourceDictionary x:Key="Light">
-            <Color x:Key="PrimaryColor">#16a34a</Color>
+            <Color x:Key="PrimaryColor">#136c36</Color>
             <Color x:Key="OnPrimaryColor">#ffffff</Color>
-            <Color x:Key="PrimaryContainerColor">#dcfce7</Color>
-            <Color x:Key="OnPrimaryContainerColor">#16a34a</Color>
+            <Color x:Key="PrimaryContainerColor">#d7efdf</Color>
+            <Color x:Key="OnPrimaryContainerColor">#0b4a24</Color>
 
-            <Color x:Key="SecondaryColor">#2563eb</Color>
+            <Color x:Key="SecondaryColor">#1d5fc9</Color>
             <Color x:Key="OnSecondaryColor">#ffffff</Color>
-            <Color x:Key="SecondaryContainerColor">#dbeafe</Color>
-            <Color x:Key="OnSecondaryContainerColor">#2563eb</Color>
+            <Color x:Key="SecondaryContainerColor">#dce7fa</Color>
+            <Color x:Key="OnSecondaryContainerColor">#123c80</Color>
 
-            <Color x:Key="TertiaryColor">#d97706</Color>
+            <Color x:Key="TertiaryColor">#a15c07</Color>
             <Color x:Key="OnTertiaryColor">#ffffff</Color>
-            <Color x:Key="TertiaryContainerColor">#fef3c7</Color>
-            <Color x:Key="OnTertiaryContainerColor">#d97706</Color>
+            <Color x:Key="TertiaryContainerColor">#fbebd2</Color>
+            <Color x:Key="OnTertiaryContainerColor">#6a3c03</Color>
 
-            <Color x:Key="ErrorColor">#dc2626</Color>
+            <Color x:Key="ErrorColor">#b42318</Color>
             <Color x:Key="OnErrorColor">#ffffff</Color>
-            <Color x:Key="ErrorContainerColor">#fee2e2</Color>
-            <Color x:Key="OnErrorContainerColor">#dc2626</Color>
+            <Color x:Key="ErrorContainerColor">#fbe0dc</Color>
+            <Color x:Key="OnErrorContainerColor">#7a160f</Color>
 
-            <Color x:Key="BackgroundColor">#fafafa</Color>
-            <Color x:Key="OnBackgroundColor">#0a0a0b</Color>
+            <Color x:Key="BackgroundColor">#e4e7eb</Color>
+            <Color x:Key="OnBackgroundColor">#15171a</Color>
 
-            <Color x:Key="SurfaceColor">#ffffff</Color>
-            <Color x:Key="OnSurfaceColor">#18181b</Color>
-            <Color x:Key="SurfaceVariantColor">#f4f4f5</Color>
-            <Color x:Key="OnSurfaceVariantColor">#52525b</Color>
+            <Color x:Key="SurfaceColor">#f6f7f8</Color>
+            <Color x:Key="OnSurfaceColor">#15171a</Color>
+            <Color x:Key="SurfaceVariantColor">#e9ecef</Color>
+            <Color x:Key="OnSurfaceVariantColor">#454a52</Color>
 
-            <Color x:Key="OutlineColor">#d4d4d8</Color>
-            <Color x:Key="OutlineVariantColor">#a1a1aa</Color>
+            <Color x:Key="OutlineColor">#8e959f</Color>
+            <Color x:Key="OutlineVariantColor">#d0d5db</Color>
 
-            <Color x:Key="SurfaceInverseColor">#18181b</Color>
-            <Color x:Key="OnSurfaceInverseColor">#fafafa</Color>
+            <Color x:Key="SurfaceInverseColor">#22252a</Color>
+            <Color x:Key="OnSurfaceInverseColor">#f6f7f8</Color>
             <Color x:Key="PrimaryInverseColor">#4ade80</Color>
-            <Color x:Key="SurfaceTintColor">#16a34a</Color>
+            <Color x:Key="SurfaceTintColor">#136c36</Color>
         </ResourceDictionary>
 
     </ResourceDictionary.ThemeDictionaries>

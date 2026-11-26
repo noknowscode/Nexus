@@ -31,16 +31,17 @@ public sealed class TrendTextConverter : IValueConverter
         => throw new NotSupportedException();
 }
 
-/// <summary>Maps a trend sign to the success (non-negative) or danger (negative) brush.</summary>
+/// <summary>Maps a trend sign to the success (non-negative) or danger (negative) status brush.</summary>
 public sealed class TrendBrushConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
-        => Brush(value is double d && d < 0 ? "NexusDangerBrush" : "NexusSuccessBrush");
+        => Brush(value is double d && d < 0 ? "NexusDangerColor" : "NexusSuccessColor");
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();
 
-    internal static object Brush(string key) => Application.Current.Resources[key];
+    // Shared theme-following brushes: bindings keep the instance, its colour tracks Light/Dark.
+    internal static object Brush(string colorKey) => NexusThemeColors.Brush(colorKey);
 }
 
 /// <summary>Maps a <see cref="LineStatus"/> to its short table label.</summary>
@@ -68,12 +69,12 @@ public sealed class LineStatusBrushConverter : IValueConverter
         => TrendBrushConverter.Brush(value is LineStatus s
             ? s switch
             {
-                LineStatus.Active => "NexusSuccessBrush",
-                LineStatus.Standby => "NexusWarningBrush",
-                LineStatus.Maintenance => "NexusDangerBrush",
-                _ => "NexusTextSecondaryBrush"
+                LineStatus.Active => "NexusSuccessColor",
+                LineStatus.Standby => "NexusWarningColor",
+                LineStatus.Maintenance => "NexusDangerColor",
+                _ => "NexusTextSecondaryColor"
             }
-            : "NexusTextSecondaryBrush");
+            : "NexusTextSecondaryColor");
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();
@@ -86,12 +87,12 @@ public sealed class AlertBrushConverter : IValueConverter
         => TrendBrushConverter.Brush(value is AlertType t
             ? t switch
             {
-                AlertType.Critical => "NexusDangerBrush",
-                AlertType.Warning => "NexusWarningBrush",
-                AlertType.Success => "NexusSuccessBrush",
-                _ => "NexusInfoBrush"
+                AlertType.Critical => "NexusDangerColor",
+                AlertType.Warning => "NexusWarningColor",
+                AlertType.Success => "NexusSuccessColor",
+                _ => "NexusInfoColor"
             }
-            : "NexusInfoBrush");
+            : "NexusInfoColor");
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();
@@ -134,12 +135,12 @@ public sealed class StockStatusBrushConverter : IValueConverter
         => TrendBrushConverter.Brush(value is StockStatus s
             ? s switch
             {
-                StockStatus.InStock => "NexusSuccessBrush",
-                StockStatus.LowStock => "NexusWarningBrush",
-                StockStatus.OutOfStock => "NexusDangerBrush",
-                _ => "NexusTextSecondaryBrush"
+                StockStatus.InStock => "NexusSuccessColor",
+                StockStatus.LowStock => "NexusWarningColor",
+                StockStatus.OutOfStock => "NexusDangerColor",
+                _ => "NexusTextSecondaryColor"
             }
-            : "NexusTextSecondaryBrush");
+            : "NexusTextSecondaryColor");
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();
@@ -152,12 +153,12 @@ public sealed class PriorityBrushConverter : IValueConverter
         => TrendBrushConverter.Brush(value is BatchPriority p
             ? p switch
             {
-                BatchPriority.Critical => "NexusDangerBrush",
-                BatchPriority.High => "NexusWarningBrush",
-                BatchPriority.Normal => "NexusInfoBrush",
-                _ => "NexusTextSecondaryBrush"
+                BatchPriority.Critical => "NexusDangerColor",
+                BatchPriority.High => "NexusWarningColor",
+                BatchPriority.Normal => "NexusInfoColor",
+                _ => "NexusTextSecondaryColor"
             }
-            : "NexusTextSecondaryBrush");
+            : "NexusTextSecondaryColor");
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();
@@ -170,11 +171,11 @@ public sealed class WorkOrderTypeBrushConverter : IValueConverter
         => TrendBrushConverter.Brush(value is WorkOrderType t
             ? t switch
             {
-                WorkOrderType.Emergency => "NexusDangerBrush",
-                WorkOrderType.Corrective => "NexusWarningBrush",
-                _ => "NexusInfoBrush"
+                WorkOrderType.Emergency => "NexusDangerColor",
+                WorkOrderType.Corrective => "NexusWarningColor",
+                _ => "NexusInfoColor"
             }
-            : "NexusInfoBrush");
+            : "NexusInfoColor");
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();
@@ -187,12 +188,12 @@ public sealed class WorkOrderStatusBrushConverter : IValueConverter
         => TrendBrushConverter.Brush(value is WorkOrderStatus s
             ? s switch
             {
-                WorkOrderStatus.InProgress => "NexusWarningBrush",
-                WorkOrderStatus.Completed => "NexusSuccessBrush",
-                WorkOrderStatus.Cancelled => "NexusDangerBrush",
-                _ => "NexusInfoBrush"
+                WorkOrderStatus.InProgress => "NexusWarningColor",
+                WorkOrderStatus.Completed => "NexusSuccessColor",
+                WorkOrderStatus.Cancelled => "NexusDangerColor",
+                _ => "NexusInfoColor"
             }
-            : "NexusInfoBrush");
+            : "NexusInfoColor");
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();
@@ -203,8 +204,8 @@ public sealed class HealthBrushConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
         => TrendBrushConverter.Brush(value is double h
-            ? h >= 85 ? "NexusSuccessBrush" : h >= 70 ? "NexusWarningBrush" : "NexusDangerBrush"
-            : "NexusTextSecondaryBrush");
+            ? h >= 85 ? "NexusSuccessColor" : h >= 70 ? "NexusWarningColor" : "NexusDangerColor"
+            : "NexusTextSecondaryColor");
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();
@@ -215,7 +216,7 @@ public sealed class UserStatusBrushConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
         => TrendBrushConverter.Brush(value is UserStatus s && s == UserStatus.Active
-            ? "NexusSuccessBrush" : "NexusTextTertiaryBrush");
+            ? "NexusSuccessColor" : "NexusTextTertiaryColor");
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();

@@ -1,13 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
 using Nexus.Services;
 
 namespace Nexus;
 
 public partial class App : Application
 {
-    /// <summary>
-    /// Initializes the singleton application object. This is the first line of authored code
-    /// executed, and as such is the logical equivalent of main() or WinMain().
-    /// </summary>
     public App()
     {
         this.InitializeComponent();
@@ -15,29 +12,23 @@ public partial class App : Application
 
     protected Window? MainWindow { get; private set; }
 
+    [SuppressMessage("Trimming", "IL2026:Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code", Justification = "Uno.Extensions APIs are used in a way that is safe for trimming in this template context.")]
     protected async override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        try
-        {
-            var builder = this.CreateBuilder(args)
-            // Region-based navigation for Toolkit controls (TabBar) — required so TabBarItem
-            // Region.Name entries resolve to the nested RouteMaps registered below.
+        var builder = this.CreateBuilder(args)
+            // Region-based navigation for the Toolkit TabBar in MainPage.
             .UseToolkitNavigation()
             .Configure(host => host
 #if DEBUG
-                // Switch to Development environment when running in DEBUG
                 .UseEnvironment(Environments.Development)
 #endif
                 .UseLogging(configure: (context, logBuilder) =>
                 {
-                    // Configure log levels for different categories of logging
                     logBuilder
                         .SetMinimumLevel(
                             context.HostingEnvironment.IsDevelopment() ?
                                 LogLevel.Information :
                                 LogLevel.Warning)
-
-                        // Default filters for core Uno Platform namespaces
                         .CoreLogLevel(LogLevel.Warning);
                 }, enableUnoLogging: true)
                 .UseConfiguration(configure: configBuilder =>
@@ -45,21 +36,18 @@ public partial class App : Application
                         .EmbeddedSource<App>()
                         .Section<AppConfig>()
                 )
-                // Enable localization (see appsettings.json for supported languages)
                 .UseLocalization()
-                .UseHttp((context, services) => {
+                .UseHttp((context, services) =>
+                {
 #if DEBUG
-                services.AddTransient<DelegatingHandler, DebugHttpHandler>();
+                    services.AddTransient<DelegatingHandler, DebugHttpHandler>();
 #endif
-})
+                })
                 .ConfigureServices((context, services) =>
                 {
                     services.AddSingleton<INexusService, MockNexusService>();
                 })
-                // ReactiveViewModelMappings.ViewModelMappings tells the navigation system how to
-                // pair each MVUX Model (e.g. OverviewModel) with its generated bindable proxy
-                // (OverviewViewModel) when a route resolves. Without this, the ViewMaps below
-                // would try to construct the Model directly and miss the proxy wiring.
+                // Pairs each MVUX Model with its generated ViewModel when a route resolves.
                 .UseNavigation(ReactiveViewModelMappings.ViewModelMappings, RegisterRoutes)
             );
         MainWindow = builder.Window;
@@ -68,24 +56,9 @@ public partial class App : Application
         MainWindow.UseStudio();
 #endif
         MainWindow.SetWindowIcon();
+        MainWindow.Title = "Nexus - Industrial Control System";
 
         await builder.NavigateAsync<Shell>();
-
-        MainWindow.Title = "Nexus - Industrial Control System";
-        }
-        catch (Exception ex)
-        {
-            var innerEx = ex.InnerException ?? ex;
-            Console.WriteLine($"Error in OnLaunched: {innerEx.Message}");
-            Console.WriteLine($"Exception Type: {innerEx.GetType().Name}");
-            Console.WriteLine($"Stack trace: {innerEx.StackTrace}");
-            if (ex.InnerException != null)
-            {
-                Console.WriteLine($"Inner exception: {ex.InnerException.Message}");
-                Console.WriteLine($"Inner stack: {ex.InnerException.StackTrace}");
-            }
-            throw;
-        }
     }
 
     // Routes:

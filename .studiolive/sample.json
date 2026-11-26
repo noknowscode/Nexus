@@ -2,16 +2,21 @@
   "$schema": "https://schemas.platform.uno/sample/v1",
   "id": "nexus",
   "displayName": "Nexus",
-  "description": "Nexus is an industrial SCADA-style monitoring console for Uno Platform. Five tabs under one header and footer (Overview, Production, Analytics, Maintenance and Settings) show KPIs with sparklines, production lines, a batch queue, shift progress, material and spare-part stock, maintenance work orders, equipment health, OEE metrics and a 7-day production trend. Each page has an MVUX model whose feeds come from a mock service and are shown in FeedViews with progress, error, empty and value states; a Toolkit TabBar drives region navigation. The Analytics charts use LiveCharts 2, the Overview sparklines are plain XAML shapes, and the look (Space Grotesk, IBM Plex Mono, dark and light brushes) comes from one theme dictionary. It uses MVUX, Navigation Extensions, the Toolkit and Material.",
+  "description": "Nexus is an industrial SCADA-style monitoring console for Uno Platform. Five tabs under one header and footer (Overview, Production, Analytics, Maintenance and Settings) show KPIs with sparklines, production lines, a batch queue, shift progress, material and spare-part stock, maintenance work orders, equipment health, OEE metrics and a 7-day production trend. Each page has an MVUX model whose feeds come from a mock service and are shown in FeedViews with progress, error, empty and value states; a Toolkit TabBar drives region navigation. The Analytics charts use LiveCharts 2, the Overview sparklines are plain XAML shapes, and the look (Space Grotesk, IBM Plex Mono) comes from a Material palette plus one theme dictionary. It uses MVUX, Navigation Extensions, the Toolkit and Material. It follows the system theme with a dark console and a light console, lays out from phone to wide desktop, and runs on desktop and WebAssembly.",
   "platforms": [
-    "desktop"
+    "desktop",
+    "wasm"
   ],
   "sourcePath": "Nexus/Nexus.csproj",
   "iconUrl": "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/icon.png",
   "screenshots": [
-    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/overview-desktop.png",
-    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/analytics-desktop.png",
-    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/production-desktop.png"
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/overview-dark-desktop.png",
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/overview-light-desktop.png",
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/analytics-dark-desktop.png",
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/production-light-desktop.png",
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/maintenance-light-desktop.png",
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/overview-dark-phone.png",
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/production-light-phone.png"
   ],
   "showcase": {
     "summary": "An industrial SCADA-style monitoring console with five tabs, MVUX feeds and LiveCharts analytics.",
@@ -25,8 +30,9 @@
       "MVUX models per page, with feeds shown in FeedViews that cover progress, error, empty and value states",
       "Region navigation from a Toolkit TabBar into a content region, with nested routes under a shell",
       "LiveCharts 2 line charts bound from an MVUX model, next to sparklines drawn with plain XAML shapes",
-      "A custom dark and light theme dictionary with bundled fonts and lightweight styling of the TabBar",
-      "Chrome details in code-behind: a live clock and a keyframed connection pulse"
+      "A branded Material palette (Light and Dark) with Nexus brushes, tokens and type ramp in one theme dictionary, following the system theme",
+      "Chrome details in code-behind: a live clock and a keyframed connection pulse",
+      "Responsive layouts with utu:Responsive from phone to wide desktop, and Hot Design previews for every page state"
     ],
     "tags": [
       "mvux",
@@ -37,7 +43,9 @@
       "charts",
       "dashboard",
       "theming",
-      "localization"
+      "localization",
+      "responsive",
+      "webassembly"
     ]
   }
 }

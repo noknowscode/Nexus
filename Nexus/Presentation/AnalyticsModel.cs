@@ -3,7 +3,6 @@ using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.Painting.Effects;
 using Nexus.Services;
-using SkiaSharp;
 
 namespace Nexus.Presentation;
 
@@ -15,27 +14,29 @@ public partial record AnalyticsModel(INexusService Nexus)
     // Per-line rows for the comparison matrix.
     public IListFeed<ProductionLine> Lines => ListFeed.Async(Nexus.GetProductionLinesAsync);
 
-    private static readonly SKColor SuccessColor = SKColor.Parse("#4ade80");
-    private static readonly SKColor InfoColor = SKColor.Parse("#60a5fa");
-    private static readonly SKColor DangerColor = SKColor.Parse("#f87171");
-    private static readonly SKColor TextTertiaryColor = SKColor.Parse("#6b7280");
+    // Chart colours are theme resources (Styles/NexusTheme.xaml); NexusThemeColors recolours the
+    // paints on theme change and AnalyticsPage redraws the charts.
+    private const string Success = "NexusSuccessColor";
+    private const string Info = "NexusInfoColor";
+    private const string Danger = "NexusDangerColor";
+    private const string Axis = "NexusChartAxisColor";
 
-    // Sparkline charts for OEE metric cards
+    // KPI card sparklines
     public ISeries[] OeeSeries { get; } = CreateSparklineSeries(
         [82.1, 83.4, 84.2, 84.8, 85.1, 84.9, 85.2, 85.4],
-        SuccessColor);
+        Success);
 
     public ISeries[] AvailabilitySeries { get; } = CreateSparklineSeries(
         [90.2, 91.0, 91.4, 91.8, 92.0, 91.6, 91.9, 92.1],
-        SuccessColor);
+        Success);
 
     public ISeries[] PerformanceSeries { get; } = CreateSparklineSeries(
         [93.5, 94.2, 94.8, 95.1, 95.4, 95.6, 95.5, 95.8],
-        SuccessColor);
+        Success);
 
     public ISeries[] QualitySeries { get; } = CreateSparklineSeries(
         [97.2, 97.1, 97.0, 96.9, 97.1, 96.9, 96.7, 96.8],
-        DangerColor);
+        Danger);
 
     public Axis[] SparklineXAxis { get; } =
     [
@@ -57,15 +58,15 @@ public partial record AnalyticsModel(INexusService Nexus)
         }
     ];
 
-    private static ISeries[] CreateSparklineSeries(double[] values, SKColor color)
+    private static ISeries[] CreateSparklineSeries(double[] values, string colorKey)
     {
         return
         [
             new LineSeries<double>
             {
                 Values = values,
-                Fill = new SolidColorPaint(color.WithAlpha(30)),
-                Stroke = new SolidColorPaint(color, 2),
+                Fill = NexusThemeColors.Paint(colorKey, alpha: 30),
+                Stroke = NexusThemeColors.Paint(colorKey, 2),
                 GeometryFill = null,
                 GeometryStroke = null,
                 GeometrySize = 0,
@@ -80,10 +81,10 @@ public partial record AnalyticsModel(INexusService Nexus)
         {
             Name = "Output",
             Values = [4250, 4180, 4320, 4150, 4480, 4520, 4380],
-            Fill = new SolidColorPaint(SuccessColor.WithAlpha(40)),
-            Stroke = new SolidColorPaint(SuccessColor, 2),
-            GeometryFill = new SolidColorPaint(SuccessColor),
-            GeometryStroke = new SolidColorPaint(SuccessColor, 2),
+            Fill = NexusThemeColors.Paint(Success, alpha: 40),
+            Stroke = NexusThemeColors.Paint(Success, 2),
+            GeometryFill = NexusThemeColors.Paint(Success),
+            GeometryStroke = NexusThemeColors.Paint(Success, 2),
             GeometrySize = 6,
             LineSmoothness = 0.3
         },
@@ -92,7 +93,7 @@ public partial record AnalyticsModel(INexusService Nexus)
             Name = "Target",
             Values = [4200, 4200, 4200, 4200, 4200, 4200, 4200],
             Fill = null,
-            Stroke = new SolidColorPaint(InfoColor, 2) { PathEffect = new DashEffect([6, 4]) },
+            Stroke = Dashed(NexusThemeColors.Paint(Info, 2)),
             GeometryFill = null,
             GeometryStroke = null,
             GeometrySize = 0,
@@ -105,9 +106,9 @@ public partial record AnalyticsModel(INexusService Nexus)
         new Axis
         {
             Labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-            LabelsPaint = new SolidColorPaint(TextTertiaryColor),
-            SeparatorsPaint = new SolidColorPaint(TextTertiaryColor.WithAlpha(30)),
-            TicksPaint = new SolidColorPaint(TextTertiaryColor.WithAlpha(50)),
+            LabelsPaint = NexusThemeColors.Paint(Axis),
+            SeparatorsPaint = NexusThemeColors.Paint(Axis, alpha: 30),
+            TicksPaint = NexusThemeColors.Paint(Axis, alpha: 50),
             TextSize = 11
         }
     ];
@@ -116,13 +117,19 @@ public partial record AnalyticsModel(INexusService Nexus)
     [
         new Axis
         {
-            LabelsPaint = new SolidColorPaint(TextTertiaryColor),
-            SeparatorsPaint = new SolidColorPaint(TextTertiaryColor.WithAlpha(30)),
-            TicksPaint = new SolidColorPaint(TextTertiaryColor.WithAlpha(50)),
+            LabelsPaint = NexusThemeColors.Paint(Axis),
+            SeparatorsPaint = NexusThemeColors.Paint(Axis, alpha: 30),
+            TicksPaint = NexusThemeColors.Paint(Axis, alpha: 50),
             TextSize = 11,
             MinLimit = 3800,
             MaxLimit = 4800,
             Labeler = value => $"{value:N0}"
         }
     ];
+
+    private static SolidColorPaint Dashed(SolidColorPaint paint)
+    {
+        paint.PathEffect = new DashEffect([6, 4]);
+        return paint;
+    }
 }

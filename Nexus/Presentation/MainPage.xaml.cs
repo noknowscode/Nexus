@@ -9,6 +9,7 @@ public sealed partial class MainPage : Page
     public MainPage()
     {
         this.InitializeComponent();
+        NexusThemeColors.Track(this);
         this.Loaded += MainPage_Loaded;
     }
 

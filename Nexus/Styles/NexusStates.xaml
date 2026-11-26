@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+                    xmlns:utu="using:Uno.Toolkit.UI">
+
+    <!-- Shared FeedView state templates. Every async surface uses these.
+         Empty text comes from the hosting FeedView's Tag; Retry / Reload call the FeedView's
+         Refresh command (AncestorBinding, since template DataContexts are the feed state / exception). -->
+
+    <!-- Panel-sized loading: ring + label, centred -->
+    <DataTemplate x:Key="NexusProgressTemplate">
+        <StackPanel Spacing="{StaticResource NexusStackSpacing}" Padding="0,24" HorizontalAlignment="Center">
+            <ProgressRing IsActive="True" Width="24" Height="24" Foreground="{ThemeResource NexusSuccessBrush}"/>
+            <TextBlock Text="SYNCING" Style="{StaticResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- KPI-card loading: small ring + label, left aligned like the value it replaces -->
+    <DataTemplate x:Key="NexusCompactProgressTemplate">
+        <StackPanel Orientation="Horizontal" Spacing="{StaticResource NexusStackSpacing}" Margin="0,16,0,0" VerticalAlignment="Top">
+            <ProgressRing IsActive="True" Width="16" Height="16" Foreground="{ThemeResource NexusSuccessBrush}"/>
+            <TextBlock Text="SYNCING" Style="{StaticResource NexusStatusLabelStyle}" VerticalAlignment="Center"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- Empty: explanation (FeedView.Tag) + reload -->
+    <DataTemplate x:Key="NexusEmptyTemplate">
+        <StackPanel Spacing="12" Padding="0,24" HorizontalAlignment="Center">
+            <TextBlock Text="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=Tag}"
+                       Style="{StaticResource NexusTableCellStyle}"
+                       TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"/>
+            <Button Content="RELOAD" Style="{StaticResource NexusGhostButtonStyle}"
+                    Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=Refresh}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- Error: message + retry -->
+    <DataTemplate x:Key="NexusErrorTemplate">
+        <StackPanel Spacing="12" Padding="0,24" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="{StaticResource NexusStackSpacing}" HorizontalAlignment="Center">
+                <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusDangerBrush}"/>
+                <TextBlock Text="FEED UNAVAILABLE" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusDangerBrush}"/>
+            </StackPanel>
+            <TextBlock Text="The data service did not respond."
+                       Style="{StaticResource NexusTableCellStyle}"
+                       TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"/>
+            <Button Content="RETRY" Style="{StaticResource NexusGhostButtonStyle}"
+                    Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=Refresh}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- KPI-card empty / error: placeholder value + short action, fits the card body -->
+    <DataTemplate x:Key="NexusCompactEmptyTemplate">
+        <StackPanel Spacing="{StaticResource NexusStackSpacing}" Margin="0,8,0,0" HorizontalAlignment="Left">
+            <TextBlock Text="—" Style="{StaticResource NexusDisplayStyle}" Foreground="{ThemeResource NexusTextTertiaryBrush}"/>
+            <TextBlock Text="NO READING" Style="{StaticResource NexusStatusLabelStyle}"/>
+            <Button Content="RELOAD" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Left"
+                    Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=Refresh}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="NexusCompactErrorTemplate">
+        <StackPanel Spacing="{StaticResource NexusStackSpacing}" Margin="0,8,0,0" HorizontalAlignment="Left">
+            <TextBlock Text="—" Style="{StaticResource NexusDisplayStyle}" Foreground="{ThemeResource NexusTextTertiaryBrush}"/>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusDangerBrush}"/>
+                <TextBlock Text="SIGNAL LOST" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusDangerBrush}"/>
+            </StackPanel>
+            <Button Content="RETRY" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Left"
+                    Command="{utu:AncestorBinding AncestorType=mvux:FeedView, Path=Refresh}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- Base FeedView style for panels: shared Progress / None / Error templates -->
+    <Style x:Key="NexusFeedViewStyle" TargetType="mvux:FeedView">
+        <Setter Property="ProgressTemplate" Value="{StaticResource NexusProgressTemplate}"/>
+        <Setter Property="NoneTemplate" Value="{StaticResource NexusEmptyTemplate}"/>
+        <Setter Property="ErrorTemplate" Value="{StaticResource NexusErrorTemplate}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+    </Style>
+
+    <!-- KPI cards -->
+    <Style x:Key="NexusCompactFeedViewStyle" TargetType="mvux:FeedView">
+        <Setter Property="ProgressTemplate" Value="{StaticResource NexusCompactProgressTemplate}"/>
+        <Setter Property="NoneTemplate" Value="{StaticResource NexusCompactEmptyTemplate}"/>
+        <Setter Property="ErrorTemplate" Value="{StaticResource NexusCompactErrorTemplate}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+        <Setter Property="MinHeight" Value="{StaticResource NexusKpiBodyMinHeight}"/>
+    </Style>
+</ResourceDictionary>

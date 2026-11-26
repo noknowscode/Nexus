@@ -5,5 +5,6 @@ public sealed partial class ProductionPage : Page
     public ProductionPage()
     {
         this.InitializeComponent();
+        NexusThemeColors.Track(this);
     }
 }

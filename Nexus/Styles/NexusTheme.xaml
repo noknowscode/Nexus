@@ -1,281 +1,389 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- ============================================ -->
-    <!-- NEXUS Industrial Control System Theme       -->
-    <!-- Theme-aware dark/light aesthetic            -->
-    <!-- ============================================ -->
+    <!-- ============================================================ -->
+    <!-- NEXUS console theme: brand brushes, semantic status colours, -->
+    <!-- tokens, type ramp and control styles.                        -->
+    <!-- Surfaces, text and borders alias the Material palette roles  -->
+    <!-- (Styles/ColorPaletteOverride.xaml) so Studio's Themes tab    -->
+    <!-- rebrands the app. Status, chart and decoration colours are   -->
+    <!-- Nexus-specific and defined per theme here.                   -->
+    <!-- Default = Dark (WinUI maps the Dark theme to "Default").     -->
+    <!-- ============================================================ -->
 
-    <!-- Theme-aware NEXUS Colors and Brushes -->
     <ResourceDictionary.ThemeDictionaries>
 
-        <!-- Dark Theme. Keyed "Default" (not "Dark") so ThemeResource lookups in Style
-             setters (Background/BorderBrush on panels, buttons, inputs) resolve correctly;
-             WinUI maps the Dark app theme to the "Default" theme dictionary. -->
         <ResourceDictionary x:Key="Default">
-            <SolidColorBrush x:Key="NexusBackgroundPrimaryBrush" Color="#060607"/>
-            <SolidColorBrush x:Key="NexusBackgroundSecondaryBrush" Color="#1a1a1f"/>
-            <SolidColorBrush x:Key="NexusBackgroundTertiaryBrush" Color="#222227"/>
+            <!-- Semantic colours (also read from C# by NexusThemeColors for converters and charts) -->
+            <Color x:Key="NexusSuccessColor">#4ade80</Color>
+            <Color x:Key="NexusWarningColor">#fbbf24</Color>
+            <Color x:Key="NexusDangerColor">#f87171</Color>
+            <Color x:Key="NexusInfoColor">#60a5fa</Color>
+            <Color x:Key="NexusTextSecondaryColor">#a1a1aa</Color>
+            <Color x:Key="NexusTextTertiaryColor">#8a8a93</Color>
+            <Color x:Key="NexusTextDisabledColor">#52525b</Color>
+            <Color x:Key="NexusChartAxisColor">#8a8a93</Color>
+            <Color x:Key="NexusLogoMarkColor">#e4e4e7</Color>
+            <Color x:Key="NexusPanelEdgeColor">#3f3f46</Color>
+            <Color x:Key="NexusSuccessAreaColor">#224ade80</Color>
+            <Color x:Key="NexusInfoAreaColor">#2260a5fa</Color>
 
-            <SolidColorBrush x:Key="NexusBorderPrimaryBrush" Color="#2e2e34"/>
-            <SolidColorBrush x:Key="NexusBorderSecondaryBrush" Color="#47474f"/>
+            <!-- Brand surfaces / text / borders: aliases of the Material roles -->
+            <SolidColorBrush x:Key="NexusBackgroundPrimaryBrush" Color="{ThemeResource BackgroundColor}"/>
+            <SolidColorBrush x:Key="NexusBackgroundSecondaryBrush" Color="{ThemeResource SurfaceColor}"/>
+            <SolidColorBrush x:Key="NexusBackgroundTertiaryBrush" Color="{ThemeResource SurfaceVariantColor}"/>
+            <SolidColorBrush x:Key="NexusBorderPrimaryBrush" Color="{ThemeResource OutlineVariantColor}"/>
+            <SolidColorBrush x:Key="NexusBorderSecondaryBrush" Color="{ThemeResource OutlineColor}"/>
+            <SolidColorBrush x:Key="NexusTextPrimaryBrush" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NexusTextSecondaryBrush" Color="{ThemeResource OnSurfaceVariantColor}"/>
+            <SolidColorBrush x:Key="NexusDangerBrush" Color="{ThemeResource ErrorColor}"/>
 
-            <SolidColorBrush x:Key="NexusTextPrimaryBrush" Color="#fafafa"/>
-            <SolidColorBrush x:Key="NexusTextSecondaryBrush" Color="#a1a1aa"/>
-            <SolidColorBrush x:Key="NexusTextTertiaryBrush" Color="#71717a"/>
+            <!-- Nexus-specific brushes -->
+            <SolidColorBrush x:Key="NexusTextTertiaryBrush" Color="{StaticResource NexusTextTertiaryColor}"/>
+            <SolidColorBrush x:Key="NexusSuccessBrush" Color="{StaticResource NexusSuccessColor}"/>
+            <SolidColorBrush x:Key="NexusWarningBrush" Color="{StaticResource NexusWarningColor}"/>
+            <SolidColorBrush x:Key="NexusInfoBrush" Color="{StaticResource NexusInfoColor}"/>
+            <SolidColorBrush x:Key="NexusLogoMarkBrush" Color="{StaticResource NexusLogoMarkColor}"/>
+            <SolidColorBrush x:Key="NexusSuccessAreaBrush" Color="{StaticResource NexusSuccessAreaColor}"/>
+            <SolidColorBrush x:Key="NexusInfoAreaBrush" Color="{StaticResource NexusInfoAreaColor}"/>
+            <LinearGradientBrush x:Key="NexusPanelEdgeBrush" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="Transparent" Offset="0"/>
+                <GradientStop Color="{StaticResource NexusPanelEdgeColor}" Offset="0.5"/>
+                <GradientStop Color="Transparent" Offset="1"/>
+            </LinearGradientBrush>
 
-            <SolidColorBrush x:Key="NexusSuccessBrush" Color="#4ade80"/>
-            <SolidColorBrush x:Key="NexusWarningBrush" Color="#fbbf24"/>
-            <SolidColorBrush x:Key="NexusDangerBrush" Color="#f87171"/>
-            <SolidColorBrush x:Key="NexusInfoBrush" Color="#60a5fa"/>
-
-            <!-- TabBarItem lightweight-styling overrides: flat (no Material selection pill),
-                 text tertiary -> secondary (hover) -> primary (selected) per the brief. -->
-            <SolidColorBrush x:Key="TabBarItemBackground" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundSelected" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundSelectedPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundSelectedPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemForeground" Color="#71717a"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundPointerOver" Color="#a1a1aa"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundPressed" Color="#fafafa"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelected" Color="#fafafa"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPointerOver" Color="#fafafa"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPressed" Color="#fafafa"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundDisabled" Color="#52525b"/>
-
-            <!-- Material Navigation TabBarItem (the implicit style): kill the accent
-                 "active indicator" pill + tinted backgrounds, set flat brief text colors. -->
-            <SolidColorBrush x:Key="NavigationTabBarBackground" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundSelected" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundSelectedPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundSelectedPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackground" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundSelected" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundSelectedPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundSelectedPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundDisabled" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemPointerFillBrush" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarForeground" Color="#71717a"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundPointerOver" Color="#a1a1aa"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundPressed" Color="#fafafa"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelected" Color="#fafafa"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPointerOver" Color="#fafafa"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPressed" Color="#fafafa"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundDisabled" Color="#52525b"/>
+            <!-- TabBarItem lightweight styling: flat tabs, text tertiary -> secondary (hover) -> primary (selected) -->
+            <SolidColorBrush x:Key="TabBarItemForeground" Color="{StaticResource NexusTextTertiaryColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundPointerOver" Color="{ThemeResource OnSurfaceVariantColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundSelected" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPointerOver" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundDisabled" Color="{StaticResource NexusTextDisabledColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForeground" Color="{StaticResource NexusTextTertiaryColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundPointerOver" Color="{ThemeResource OnSurfaceVariantColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundSelected" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPointerOver" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundDisabled" Color="{StaticResource NexusTextDisabledColor}"/>
         </ResourceDictionary>
 
-        <!-- Light Theme -->
         <ResourceDictionary x:Key="Light">
-            <SolidColorBrush x:Key="NexusBackgroundPrimaryBrush" Color="#fafafa"/>
-            <SolidColorBrush x:Key="NexusBackgroundSecondaryBrush" Color="#ffffff"/>
-            <SolidColorBrush x:Key="NexusBackgroundTertiaryBrush" Color="#f4f4f5"/>
+            <Color x:Key="NexusSuccessColor">#136c36</Color>
+            <Color x:Key="NexusWarningColor">#a15c07</Color>
+            <Color x:Key="NexusDangerColor">#b42318</Color>
+            <Color x:Key="NexusInfoColor">#1d5fc9</Color>
+            <Color x:Key="NexusTextSecondaryColor">#454a52</Color>
+            <Color x:Key="NexusTextTertiaryColor">#5c626b</Color>
+            <Color x:Key="NexusTextDisabledColor">#9aa0a8</Color>
+            <Color x:Key="NexusChartAxisColor">#5c626b</Color>
+            <Color x:Key="NexusLogoMarkColor">#2a2e34</Color>
+            <Color x:Key="NexusPanelEdgeColor">#8e959f</Color>
+            <Color x:Key="NexusSuccessAreaColor">#26136c36</Color>
+            <Color x:Key="NexusInfoAreaColor">#261d5fc9</Color>
 
-            <SolidColorBrush x:Key="NexusBorderPrimaryBrush" Color="#d4d4d8"/>
-            <SolidColorBrush x:Key="NexusBorderSecondaryBrush" Color="#a1a1aa"/>
+            <SolidColorBrush x:Key="NexusBackgroundPrimaryBrush" Color="{ThemeResource BackgroundColor}"/>
+            <SolidColorBrush x:Key="NexusBackgroundSecondaryBrush" Color="{ThemeResource SurfaceColor}"/>
+            <SolidColorBrush x:Key="NexusBackgroundTertiaryBrush" Color="{ThemeResource SurfaceVariantColor}"/>
+            <SolidColorBrush x:Key="NexusBorderPrimaryBrush" Color="{ThemeResource OutlineVariantColor}"/>
+            <SolidColorBrush x:Key="NexusBorderSecondaryBrush" Color="{ThemeResource OutlineColor}"/>
+            <SolidColorBrush x:Key="NexusTextPrimaryBrush" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NexusTextSecondaryBrush" Color="{ThemeResource OnSurfaceVariantColor}"/>
+            <SolidColorBrush x:Key="NexusDangerBrush" Color="{ThemeResource ErrorColor}"/>
 
-            <SolidColorBrush x:Key="NexusTextPrimaryBrush" Color="#18181b"/>
-            <SolidColorBrush x:Key="NexusTextSecondaryBrush" Color="#52525b"/>
-            <SolidColorBrush x:Key="NexusTextTertiaryBrush" Color="#71717a"/>
+            <SolidColorBrush x:Key="NexusTextTertiaryBrush" Color="{StaticResource NexusTextTertiaryColor}"/>
+            <SolidColorBrush x:Key="NexusSuccessBrush" Color="{StaticResource NexusSuccessColor}"/>
+            <SolidColorBrush x:Key="NexusWarningBrush" Color="{StaticResource NexusWarningColor}"/>
+            <SolidColorBrush x:Key="NexusInfoBrush" Color="{StaticResource NexusInfoColor}"/>
+            <SolidColorBrush x:Key="NexusLogoMarkBrush" Color="{StaticResource NexusLogoMarkColor}"/>
+            <SolidColorBrush x:Key="NexusSuccessAreaBrush" Color="{StaticResource NexusSuccessAreaColor}"/>
+            <SolidColorBrush x:Key="NexusInfoAreaBrush" Color="{StaticResource NexusInfoAreaColor}"/>
+            <LinearGradientBrush x:Key="NexusPanelEdgeBrush" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="Transparent" Offset="0"/>
+                <GradientStop Color="{StaticResource NexusPanelEdgeColor}" Offset="0.5"/>
+                <GradientStop Color="Transparent" Offset="1"/>
+            </LinearGradientBrush>
 
-            <SolidColorBrush x:Key="NexusSuccessBrush" Color="#16a34a"/>
-            <SolidColorBrush x:Key="NexusWarningBrush" Color="#d97706"/>
-            <SolidColorBrush x:Key="NexusDangerBrush" Color="#dc2626"/>
-            <SolidColorBrush x:Key="NexusInfoBrush" Color="#2563eb"/>
-
-            <!-- TabBarItem lightweight-styling overrides (light theme) -->
-            <SolidColorBrush x:Key="TabBarItemBackground" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundSelected" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundSelectedPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemBackgroundSelectedPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="TabBarItemForeground" Color="#71717a"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundPointerOver" Color="#52525b"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundPressed" Color="#18181b"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelected" Color="#18181b"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPointerOver" Color="#18181b"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPressed" Color="#18181b"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundDisabled" Color="#a1a1aa"/>
-
-            <!-- Material Navigation TabBarItem (light theme) -->
-            <SolidColorBrush x:Key="NavigationTabBarBackground" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundSelected" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundSelectedPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarBackgroundSelectedPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackground" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundSelected" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundSelectedPointerOver" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundSelectedPressed" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundDisabled" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarItemPointerFillBrush" Color="Transparent"/>
-            <SolidColorBrush x:Key="NavigationTabBarForeground" Color="#71717a"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundPointerOver" Color="#52525b"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundPressed" Color="#18181b"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelected" Color="#18181b"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPointerOver" Color="#18181b"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPressed" Color="#18181b"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundDisabled" Color="#a1a1aa"/>
+            <SolidColorBrush x:Key="TabBarItemForeground" Color="{StaticResource NexusTextTertiaryColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundPointerOver" Color="{ThemeResource OnSurfaceVariantColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundSelected" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPointerOver" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="TabBarItemForegroundDisabled" Color="{StaticResource NexusTextDisabledColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForeground" Color="{StaticResource NexusTextTertiaryColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundPointerOver" Color="{ThemeResource OnSurfaceVariantColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundSelected" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPointerOver" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <SolidColorBrush x:Key="NavigationTabBarForegroundDisabled" Color="{StaticResource NexusTextDisabledColor}"/>
         </ResourceDictionary>
 
     </ResourceDictionary.ThemeDictionaries>
 
+    <!-- Flat tabs: no Material selection pill or tinted fills (same in both themes) -->
+    <SolidColorBrush x:Key="TabBarItemBackground" Color="Transparent"/>
+    <SolidColorBrush x:Key="TabBarItemBackgroundPointerOver" Color="Transparent"/>
+    <SolidColorBrush x:Key="TabBarItemBackgroundPressed" Color="Transparent"/>
+    <SolidColorBrush x:Key="TabBarItemBackgroundSelected" Color="Transparent"/>
+    <SolidColorBrush x:Key="TabBarItemBackgroundSelectedPointerOver" Color="Transparent"/>
+    <SolidColorBrush x:Key="TabBarItemBackgroundSelectedPressed" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarBackground" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarBackgroundPointerOver" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarBackgroundPressed" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarBackgroundSelected" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarBackgroundSelectedPointerOver" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarBackgroundSelectedPressed" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackground" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundPointerOver" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundPressed" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundSelected" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundSelectedPointerOver" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundSelectedPressed" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarItemActiveIndicatorBackgroundDisabled" Color="Transparent"/>
+    <SolidColorBrush x:Key="NavigationTabBarItemPointerFillBrush" Color="Transparent"/>
+
     <!-- ============================================ -->
-    <!-- Typography Fonts (bundled, OFL licensed)     -->
-    <!-- Display = Space Grotesk, System/UI = IBM Plex Mono -->
+    <!-- Tokens: spacing, sizes, radius (multiples of 4) -->
+    <!-- ============================================ -->
+    <x:Double x:Key="NexusGutter">16</x:Double>
+    <x:Double x:Key="NexusStackSpacing">8</x:Double>
+    <Thickness x:Key="NexusPagePadding">24</Thickness>
+    <Thickness x:Key="NexusPagePaddingCompact">16</Thickness>
+    <Thickness x:Key="NexusPanelPadding">20</Thickness>
+    <Thickness x:Key="NexusPanelPaddingCompact">16</Thickness>
+    <Thickness x:Key="NexusCardPadding">16</Thickness>
+    <Thickness x:Key="NexusRowPadding">0,12</Thickness>
+    <Thickness x:Key="NexusSectionTopMargin">0,16,0,0</Thickness>
+    <Thickness x:Key="NexusChromePadding">24,16</Thickness>
+    <Thickness x:Key="NexusChromePaddingCompact">16,12</Thickness>
+    <Thickness x:Key="NexusFooterPadding">24,8</Thickness>
+    <Thickness x:Key="NexusFooterPaddingCompact">16,8</Thickness>
+    <Thickness x:Key="NexusTabStripPadding">24,0</Thickness>
+    <Thickness x:Key="NexusTabStripPaddingCompact">16,0</Thickness>
+    <Thickness x:Key="NexusTabPadding">0,12</Thickness>
+    <Thickness x:Key="NexusTabMargin">0,0,32,0</Thickness>
+    <Thickness x:Key="NexusTabMarginCompact">0</Thickness>
+    <x:Double x:Key="NexusTabStripMinWidthCompact">420</x:Double>
+    <x:Double x:Key="NexusStatusDotSize">6</x:Double>
+    <x:Double x:Key="NexusSparklineHeight">48</x:Double>
+    <x:Double x:Key="NexusKpiBodyMinHeight">152</x:Double>
+    <x:Double x:Key="NexusTrendChartHeight">300</x:Double>
+    <x:Double x:Key="NexusTrendChartHeightCompact">220</x:Double>
+    <CornerRadius x:Key="NexusCornerRadius">0</CornerRadius>
+
+    <!-- Table column widths: the first column flexes; the others are fixed so header and rows align
+         and a column collapses cleanly when its cells are hidden on narrow widths. -->
+    <x:Double x:Key="NexusColumnS">64</x:Double>
+    <x:Double x:Key="NexusColumnM">80</x:Double>
+    <x:Double x:Key="NexusColumnL">96</x:Double>
+    <x:Double x:Key="NexusColumnXL">112</x:Double>
+    <x:Double x:Key="NexusColumnEmail">176</x:Double>
+
+    <!-- ============================================ -->
+    <!-- Type ramp: Nexus faces over the Material scale -->
+    <!-- Display = Space Grotesk, system/UI = IBM Plex Mono -->
+    <!-- (Plex Mono is also the Material DefaultFontFamily, set in App.xaml) -->
     <!-- ============================================ -->
     <FontFamily x:Key="NexusDisplayFont">ms-appx:///Assets/Fonts/SpaceGrotesk.ttf#Space Grotesk</FontFamily>
     <FontFamily x:Key="NexusMonoFont">ms-appx:///Assets/Fonts/IBMPlexMono-Regular.ttf#IBM Plex Mono</FontFamily>
 
-    <!-- Typography Styles -->
-    <!-- Logo Style -->
-    <Style x:Key="NexusLogoStyle" TargetType="TextBlock">
+    <x:Double x:Key="NexusFontSizeDisplay">32</x:Double>
+    <x:Double x:Key="NexusFontSizeDisplayMedium">24</x:Double>
+    <x:Double x:Key="NexusFontSizeLogo">18</x:Double>
+    <x:Double x:Key="NexusFontSizeBody">12</x:Double>
+    <x:Double x:Key="NexusFontSizeBodyMono">11</x:Double>
+    <x:Double x:Key="NexusFontSizeLabel">10</x:Double>
+    <x:Double x:Key="NexusFontSizeCaption">9</x:Double>
+
+    <Style x:Key="NexusLogoStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleMedium}">
         <Setter Property="FontFamily" Value="{StaticResource NexusDisplayFont}"/>
         <Setter Property="FontWeight" Value="Light"/>
-        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeLogo}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
         <Setter Property="CharacterSpacing" Value="400"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextPrimaryBrush}"/>
     </Style>
 
-    <!-- Display Values (32px for large metrics) -->
-    <Style x:Key="NexusDisplayStyle" TargetType="TextBlock">
+    <Style x:Key="NexusDisplayStyle" TargetType="TextBlock" BasedOn="{StaticResource HeadlineLarge}">
         <Setter Property="FontFamily" Value="{StaticResource NexusDisplayFont}"/>
         <Setter Property="FontWeight" Value="Light"/>
-        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeDisplay}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
+        <Setter Property="CharacterSpacing" Value="0"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextPrimaryBrush}"/>
     </Style>
 
-    <!-- Medium Display (24px) -->
-    <Style x:Key="NexusDisplayMediumStyle" TargetType="TextBlock">
+    <Style x:Key="NexusDisplayMediumStyle" TargetType="TextBlock" BasedOn="{StaticResource HeadlineSmall}">
         <Setter Property="FontFamily" Value="{StaticResource NexusDisplayFont}"/>
         <Setter Property="FontWeight" Value="Light"/>
-        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeDisplayMedium}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
+        <Setter Property="CharacterSpacing" Value="0"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextPrimaryBrush}"/>
     </Style>
 
-    <!-- Body Style -->
-    <Style x:Key="NexusBodyStyle" TargetType="TextBlock">
+    <Style x:Key="NexusBodyStyle" TargetType="TextBlock" BasedOn="{StaticResource BodySmall}">
         <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeBody}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
         <Setter Property="CharacterSpacing" Value="25"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextPrimaryBrush}"/>
     </Style>
 
-    <!-- Body Mono Style (11px) -->
-    <Style x:Key="NexusBodyMonoStyle" TargetType="TextBlock">
+    <Style x:Key="NexusBodyStrongStyle" TargetType="TextBlock" BasedOn="{StaticResource NexusBodyStyle}">
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <Style x:Key="NexusBodyMonoStyle" TargetType="TextBlock" BasedOn="{StaticResource LabelSmall}">
         <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeBodyMono}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
         <Setter Property="CharacterSpacing" Value="50"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextSecondaryBrush}"/>
     </Style>
 
-    <!-- Label Mono Style (10px) -->
-    <Style x:Key="NexusLabelMonoStyle" TargetType="TextBlock">
+    <Style x:Key="NexusLabelMonoStyle" TargetType="TextBlock" BasedOn="{StaticResource LabelSmall}">
         <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeLabel}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
         <Setter Property="CharacterSpacing" Value="50"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextTertiaryBrush}"/>
     </Style>
 
-    <!-- Caption Style (12px) -->
-    <Style x:Key="NexusCaptionStyle" TargetType="TextBlock">
+    <Style x:Key="NexusCaptionStyle" TargetType="TextBlock" BasedOn="{StaticResource BodySmall}">
         <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeBody}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
+        <Setter Property="CharacterSpacing" Value="0"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextSecondaryBrush}"/>
     </Style>
 
-    <!-- Caption Mono Style (9px) -->
-    <Style x:Key="NexusCaptionMonoStyle" TargetType="TextBlock">
+    <Style x:Key="NexusCaptionMonoStyle" TargetType="TextBlock" BasedOn="{StaticResource LabelSmall}">
         <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
         <Setter Property="FontWeight" Value="Light"/>
-        <Setter Property="FontSize" Value="9"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeCaption}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
         <Setter Property="CharacterSpacing" Value="50"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextTertiaryBrush}"/>
     </Style>
 
-    <!-- Panel Title Style -->
-    <Style x:Key="NexusPanelTitleStyle" TargetType="TextBlock">
+    <Style x:Key="NexusPanelTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource LabelMedium}">
         <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeLabel}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
         <Setter Property="CharacterSpacing" Value="150"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextTertiaryBrush}"/>
     </Style>
 
-    <!-- Status Label Style (uppercase) -->
-    <Style x:Key="NexusStatusLabelStyle" TargetType="TextBlock">
+    <Style x:Key="NexusStatusLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource LabelSmall}">
         <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="FontSize" Value="9"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeCaption}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
         <Setter Property="CharacterSpacing" Value="100"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextTertiaryBrush}"/>
     </Style>
 
-    <!-- Ghost Button Style -->
+    <Style x:Key="NexusTableHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource NexusStatusLabelStyle}"/>
+
+    <Style x:Key="NexusTableCellStyle" TargetType="TextBlock" BasedOn="{StaticResource BodySmall}">
+        <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeBodyMono}"/>
+        <Setter Property="LineHeight" Value="0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
+        <Setter Property="CharacterSpacing" Value="25"/>
+        <Setter Property="Foreground" Value="{ThemeResource NexusTextSecondaryBrush}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Controls                                      -->
+    <!-- ============================================ -->
+
     <Style x:Key="NexusGhostButtonStyle" TargetType="Button">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="{ThemeResource NexusBorderSecondaryBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource NexusCornerRadius}"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextSecondaryBrush}"/>
         <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
-        <Setter Property="FontSize" Value="9"/>
-        <Setter Property="CharacterSpacing" Value="100"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeCaption}"/>
         <Setter Property="Padding" Value="12,6"/>
         <Setter Property="MinHeight" Value="28"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 
-    <!-- Panel Border Style. Border uses border-secondary so cards read clearly against the
-         near-black page (border-primary at 1px is imperceptible on this background). -->
+    <!-- Panel: the console's flat, square-cornered surface -->
     <Style x:Key="NexusPanelBorderStyle" TargetType="Border">
         <Setter Property="Background" Value="{ThemeResource NexusBackgroundSecondaryBrush}"/>
         <Setter Property="BorderBrush" Value="{ThemeResource NexusBorderSecondaryBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="CornerRadius" Value="{StaticResource NexusCornerRadius}"/>
     </Style>
 
-    <!-- Card Border Style -->
-    <Style x:Key="NexusCardBorderStyle" TargetType="Border">
-        <Setter Property="Background" Value="{ThemeResource NexusBackgroundSecondaryBrush}"/>
+    <Style x:Key="NexusCardBorderStyle" TargetType="Border" BasedOn="{StaticResource NexusPanelBorderStyle}">
+        <Setter Property="Padding" Value="{StaticResource NexusCardPadding}"/>
+    </Style>
+
+    <!-- Table row: hairline divider above each row -->
+    <Style x:Key="NexusRowBorderStyle" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{ThemeResource NexusBorderPrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+        <Setter Property="Padding" Value="{StaticResource NexusRowPadding}"/>
+    </Style>
+
+    <!-- Boxed identifier chip (A1, WO-001, ...) -->
+    <Style x:Key="NexusIdChipStyle" TargetType="Border">
         <Setter Property="BorderBrush" Value="{ThemeResource NexusBorderSecondaryBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="16"/>
-    </Style>
-
-    <!-- Table Header Style -->
-    <Style x:Key="NexusTableHeaderStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
-        <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="FontSize" Value="9"/>
-        <Setter Property="CharacterSpacing" Value="100"/>
-        <Setter Property="Foreground" Value="{ThemeResource NexusTextTertiaryBrush}"/>
-    </Style>
-
-    <!-- Table Cell Style -->
-    <Style x:Key="NexusTableCellStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
-        <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="FontSize" Value="11"/>
-        <Setter Property="CharacterSpacing" Value="25"/>
-        <Setter Property="Foreground" Value="{ThemeResource NexusTextSecondaryBrush}"/>
+        <Setter Property="Padding" Value="6,2"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 
-    <!-- Progress Bar Styles -->
+    <Style x:Key="NexusStatusDotStyle" TargetType="Ellipse">
+        <Setter Property="Width" Value="{StaticResource NexusStatusDotSize}"/>
+        <Setter Property="Height" Value="{StaticResource NexusStatusDotSize}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Small node drawn on a KPI card corner -->
+    <Style x:Key="NexusCornerNodeStyle" TargetType="Ellipse">
+        <Setter Property="Width" Value="5"/>
+        <Setter Property="Height" Value="5"/>
+        <Setter Property="Margin" Value="-2.5"/>
+        <Setter Property="Fill" Value="{ThemeResource NexusBackgroundPrimaryBrush}"/>
+        <Setter Property="Stroke" Value="{ThemeResource NexusBorderSecondaryBrush}"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+    </Style>
+
+    <!-- Dashed link in the network topology diagram -->
+    <Style x:Key="NexusLinkLineStyle" TargetType="Line">
+        <Setter Property="Stroke" Value="{ThemeResource NexusBorderSecondaryBrush}"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="StrokeDashArray" Value="3 3"/>
+    </Style>
+
     <Style x:Key="NexusProgressBarStyle" TargetType="ProgressBar">
         <Setter Property="Background" Value="{ThemeResource NexusBackgroundTertiaryBrush}"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusSuccessBrush}"/>
@@ -284,14 +392,14 @@
         <Setter Property="Maximum" Value="100"/>
     </Style>
 
-    <!-- TextBox Style -->
     <Style x:Key="NexusTextBoxStyle" TargetType="TextBox">
         <Setter Property="Background" Value="{ThemeResource NexusBackgroundTertiaryBrush}"/>
         <Setter Property="BorderBrush" Value="{ThemeResource NexusBorderPrimaryBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource NexusCornerRadius}"/>
         <Setter Property="Foreground" Value="{ThemeResource NexusTextPrimaryBrush}"/>
         <Setter Property="FontFamily" Value="{StaticResource NexusMonoFont}"/>
-        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontSize" Value="{StaticResource NexusFontSizeBodyMono}"/>
         <Setter Property="Padding" Value="8,6"/>
     </Style>
 </ResourceDictionary>

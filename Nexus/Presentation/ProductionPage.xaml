@@ -2,6 +2,7 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mvux="using:Uno.Extensions.Reactive.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
       xmlns:conv="using:Nexus.Converters"
       xmlns:models="using:Nexus.Models"
       Background="{ThemeResource NexusBackgroundPrimaryBrush}">
@@ -16,218 +17,178 @@
         <conv:LineStatusBrushConverter x:Key="StatusBrush"/>
     </Page.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
-        <Grid Padding="24" MinWidth="800">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Padding="{utu:Responsive Narrow={StaticResource NexusPagePaddingCompact}, Normal={StaticResource NexusPagePadding}}" Spacing="{StaticResource NexusGutter}">
 
-            <!-- Top Row: Batch Queue, Shift Info, Material Inventory -->
-            <Grid Grid.Row="0" Margin="0,0,0,16">
+            <!-- Batch queue, shift, materials: one row from Widest, 1 + 2 from Normal, stacked on phones -->
+            <Grid ColumnSpacing="{StaticResource NexusGutter}" RowSpacing="{StaticResource NexusGutter}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="16"/>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                <!-- BATCH QUEUE Panel -->
-                <Border Grid.Column="0" Style="{ThemeResource NexusPanelBorderStyle}" Padding="20">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Ellipse Width="6" Height="6" Fill="{ThemeResource NexusSuccessBrush}" VerticalAlignment="Center"/>
-                                <TextBlock x:Uid="Pages_Production_BatchQueue" Text="BATCH QUEUE" Style="{ThemeResource NexusPanelTitleStyle}"/>
+                <!-- BATCH QUEUE -->
+                <Border Grid.Column="{utu:Responsive Narrowest=0, Normal=0, Widest=0}" Grid.ColumnSpan="{utu:Responsive Narrowest=4, Normal=4, Widest=2}" Grid.Row="{utu:Responsive Narrowest=0, Normal=0, Widest=0}" Style="{StaticResource NexusPanelBorderStyle}" Padding="{StaticResource NexusPanelPadding}">
+                    <StackPanel Spacing="{StaticResource NexusGutter}">
+                        <Grid ColumnSpacing="12" MinHeight="28">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusSuccessBrush}"/>
+                                <TextBlock x:Uid="Pages_Production_BatchQueue" Text="BATCH QUEUE" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Button Grid.Column="2" Content="+ NEW BATCH" Style="{ThemeResource NexusGhostButtonStyle}"/>
+                            <Button Grid.Column="1" Content="+ NEW BATCH" Style="{StaticResource NexusGhostButtonStyle}"/>
                         </Grid>
-
-                        <Grid Grid.Row="1" Margin="0,16,0,8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" MinWidth="70"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto" MinWidth="45"/>
-                                <ColumnDefinition Width="Auto" MinWidth="65"/>
-                                <ColumnDefinition Width="Auto" MinWidth="45"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="BATCH ID" Style="{ThemeResource NexusTableHeaderStyle}"/>
-                            <TextBlock Grid.Column="1" Text="PRODUCT" Style="{ThemeResource NexusTableHeaderStyle}"/>
-                            <TextBlock Grid.Column="2" Text="QTY" Style="{ThemeResource NexusTableHeaderStyle}"/>
-                            <TextBlock Grid.Column="3" Text="PRIORITY" Style="{ThemeResource NexusTableHeaderStyle}"/>
-                            <TextBlock Grid.Column="4" Text="ETA" Style="{ThemeResource NexusTableHeaderStyle}"/>
-                        </Grid>
-
-                        <mvux:FeedView Grid.Row="2" Source="{Binding BatchQueue}">
-                            <mvux:FeedView.ValueTemplate>
-                                <DataTemplate>
-                                    <ItemsRepeater ItemsSource="{Binding Data}">
-                                        <ItemsRepeater.Layout>
-                                            <StackLayout Spacing="0"/>
-                                        </ItemsRepeater.Layout>
-                                        <ItemsRepeater.ItemTemplate>
-                                            <DataTemplate x:DataType="models:Batch">
-                                                <Border BorderBrush="{ThemeResource NexusBorderPrimaryBrush}" BorderThickness="0,1,0,0" Padding="0,10">
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="Auto" MinWidth="70"/>
-                                                            <ColumnDefinition Width="*"/>
-                                                            <ColumnDefinition Width="Auto" MinWidth="45"/>
-                                                            <ColumnDefinition Width="Auto" MinWidth="65"/>
-                                                            <ColumnDefinition Width="Auto" MinWidth="45"/>
-                                                        </Grid.ColumnDefinitions>
-                                                        <Border BorderBrush="{ThemeResource NexusBorderSecondaryBrush}" BorderThickness="1" Padding="4,2" HorizontalAlignment="Left">
-                                                            <TextBlock Text="{Binding Id}" Style="{ThemeResource NexusLabelMonoStyle}"/>
-                                                        </Border>
-                                                        <TextBlock Grid.Column="1" Text="{Binding ProductName}" Style="{ThemeResource NexusTableCellStyle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                                                        <TextBlock Grid.Column="2" Text="{Binding Quantity, Converter={StaticResource Num}, ConverterParameter=N0}" Style="{ThemeResource NexusTableCellStyle}" VerticalAlignment="Center"/>
-                                                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4">
-                                                            <Ellipse Width="6" Height="6" Fill="{Binding Priority, Converter={StaticResource PriorityBrush}}" VerticalAlignment="Center"/>
-                                                            <TextBlock Text="{Binding Priority, Converter={StaticResource Upper}}" Style="{ThemeResource NexusStatusLabelStyle}" Foreground="{Binding Priority, Converter={StaticResource PriorityBrush}}"/>
-                                                        </StackPanel>
-                                                        <TextBlock Grid.Column="4" Text="{Binding EstimatedCompletion, Converter={StaticResource Date}, ConverterParameter='HH:mm'}" Style="{ThemeResource NexusTableCellStyle}" VerticalAlignment="Center"/>
-                                                    </Grid>
-                                                </Border>
-                                            </DataTemplate>
-                                        </ItemsRepeater.ItemTemplate>
-                                    </ItemsRepeater>
-                                </DataTemplate>
-                            </mvux:FeedView.ValueTemplate>
-                            <mvux:FeedView.ProgressTemplate>
-                                <DataTemplate>
-                                    <ProgressRing IsActive="True" Width="24" Height="24" Margin="0,24" HorizontalAlignment="Center"/>
-                                </DataTemplate>
-                            </mvux:FeedView.ProgressTemplate>
-                            <mvux:FeedView.NoneTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="No batches queued" Style="{ThemeResource NexusTableCellStyle}" Margin="0,24" HorizontalAlignment="Center"/>
-                                </DataTemplate>
-                            </mvux:FeedView.NoneTemplate>
-                        </mvux:FeedView>
-                    </Grid>
+                        <StackPanel>
+                            <Grid ColumnSpacing="8" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Width="{StaticResource NexusColumnL}" Text="BATCH ID" Style="{StaticResource NexusTableHeaderStyle}"/>
+                                <TextBlock Grid.Column="1" Text="PRODUCT" Style="{StaticResource NexusTableHeaderStyle}"/>
+                                <TextBlock Grid.Column="2" Width="{StaticResource NexusColumnS}" Text="QTY" Style="{StaticResource NexusTableHeaderStyle}" Visibility="{utu:Responsive Narrow=Collapsed, Normal=Visible}"/>
+                                <TextBlock Grid.Column="3" Width="{StaticResource NexusColumnM}" Text="PRIORITY" Style="{StaticResource NexusTableHeaderStyle}"/>
+                                <TextBlock Grid.Column="4" Width="{StaticResource NexusColumnS}" Text="ETA" Style="{StaticResource NexusTableHeaderStyle}" Visibility="{utu:Responsive Narrow=Collapsed, Normal=Visible}"/>
+                            </Grid>
+                            <mvux:FeedView Source="{Binding BatchQueue}" Style="{StaticResource NexusFeedViewStyle}" Tag="No batches queued. Start one with + NEW BATCH.">
+                                <mvux:FeedView.ValueTemplate>
+                                    <DataTemplate>
+                                        <ItemsRepeater ItemsSource="{Binding Data}">
+                                            <ItemsRepeater.ItemTemplate>
+                                                <DataTemplate x:DataType="models:Batch">
+                                                    <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,10">
+                                                        <Grid ColumnSpacing="8">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid Width="{StaticResource NexusColumnL}">
+                                                                <Border Style="{StaticResource NexusIdChipStyle}" Padding="4,2">
+                                                                    <TextBlock Text="{Binding Id}" Style="{StaticResource NexusLabelMonoStyle}"/>
+                                                                </Border>
+                                                            </Grid>
+                                                            <TextBlock Grid.Column="1" Text="{Binding ProductName}" Style="{StaticResource NexusTableCellStyle}" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Grid.Column="2" Width="{StaticResource NexusColumnS}" Text="{Binding Quantity, Converter={StaticResource Num}, ConverterParameter=N0}" Style="{StaticResource NexusTableCellStyle}" Visibility="{utu:Responsive Narrow=Collapsed, Normal=Visible}"/>
+                                                            <StackPanel Grid.Column="3" Width="{StaticResource NexusColumnM}" Orientation="Horizontal" Spacing="4">
+                                                                <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{Binding Priority, Converter={StaticResource PriorityBrush}}"/>
+                                                                <TextBlock Text="{Binding Priority, Converter={StaticResource Upper}}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{Binding Priority, Converter={StaticResource PriorityBrush}}" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                            <TextBlock Grid.Column="4" Width="{StaticResource NexusColumnS}" Text="{Binding EstimatedCompletion, Converter={StaticResource Date}, ConverterParameter='HH:mm'}" Style="{StaticResource NexusTableCellStyle}" Visibility="{utu:Responsive Narrow=Collapsed, Normal=Visible}"/>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsRepeater.ItemTemplate>
+                                        </ItemsRepeater>
+                                    </DataTemplate>
+                                </mvux:FeedView.ValueTemplate>
+                            </mvux:FeedView>
+                        </StackPanel>
+                    </StackPanel>
                 </Border>
 
-                <!-- SHIFT INFORMATION Panel -->
-                <Border Grid.Column="2" Style="{ThemeResource NexusPanelBorderStyle}" Padding="20">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Ellipse Width="6" Height="6" Fill="{ThemeResource NexusInfoBrush}" VerticalAlignment="Center"/>
-                            <TextBlock Text="SHIFT INFORMATION" Style="{ThemeResource NexusPanelTitleStyle}"/>
-                        </StackPanel>
-
-                        <mvux:FeedView Grid.Row="1" Source="{Binding Shift}">
+                <!-- SHIFT INFORMATION -->
+                <Border Grid.Column="{utu:Responsive Narrowest=0, Normal=0, Widest=2}" Grid.ColumnSpan="{utu:Responsive Narrowest=4, Normal=2, Widest=1}" Grid.Row="{utu:Responsive Narrowest=1, Normal=1, Widest=0}" Style="{StaticResource NexusPanelBorderStyle}" Padding="{StaticResource NexusPanelPadding}">
+                    <StackPanel Spacing="20">
+                        <Grid ColumnSpacing="12" MinHeight="28">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusInfoBrush}"/>
+                                <TextBlock Text="SHIFT INFORMATION" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Grid>
+                        <mvux:FeedView Source="{Binding Shift}" Style="{StaticResource NexusFeedViewStyle}" Tag="No shift is scheduled right now.">
                             <mvux:FeedView.ValueTemplate>
                                 <DataTemplate>
-                                    <StackPanel>
-                                        <Grid Margin="0,20,0,0">
+                                    <StackPanel Spacing="20">
+                                        <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <Border BorderBrush="{ThemeResource NexusBorderSecondaryBrush}" BorderThickness="1" Padding="12,8">
-                                                <TextBlock Text="{Binding Data.ShiftName}" Style="{ThemeResource NexusBodyStyle}" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding Data.ShiftName}" Style="{StaticResource NexusBodyStrongStyle}"/>
                                             </Border>
-                                            <TextBlock Grid.Column="2" Style="{ThemeResource NexusBodyMonoStyle}" VerticalAlignment="Center">
+                                            <TextBlock Grid.Column="2" Style="{StaticResource NexusBodyMonoStyle}" VerticalAlignment="Center">
                                                 <Run Text="{Binding Data.StartTime, Converter={StaticResource Date}, ConverterParameter='HH:mm'}"/><Run Text=" - "/><Run Text="{Binding Data.EndTime, Converter={StaticResource Date}, ConverterParameter='HH:mm'}"/>
                                             </TextBlock>
                                         </Grid>
-                                        <Grid Margin="0,20,0,0">
+                                        <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <StackPanel HorizontalAlignment="Center">
-                                                <TextBlock Text="UNITS PRODUCED" Style="{ThemeResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
-                                                <TextBlock Text="{Binding Data.UnitsProduced, Converter={StaticResource Num}, ConverterParameter=N0}" Style="{ThemeResource NexusDisplayMediumStyle}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                                            </StackPanel>
-                                            <StackPanel Grid.Column="1" HorizontalAlignment="Center">
-                                                <TextBlock Text="TARGET" Style="{ThemeResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
-                                                <TextBlock Text="{Binding Data.TargetUnits, Converter={StaticResource Num}, ConverterParameter=N0}" Style="{ThemeResource NexusDisplayMediumStyle}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                                            </StackPanel>
+                                        <StackPanel Spacing="4" HorizontalAlignment="Center">
+                                            <TextBlock Text="UNITS PRODUCED" Style="{StaticResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Data.UnitsProduced, Converter={StaticResource Num}, ConverterParameter=N0}" Style="{StaticResource NexusDisplayMediumStyle}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                            <Grid Grid.Column="1">
+                                        <StackPanel Spacing="4" HorizontalAlignment="Center">
+                                            <TextBlock Text="TARGET" Style="{StaticResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Data.TargetUnits, Converter={StaticResource Num}, ConverterParameter=N0}" Style="{StaticResource NexusDisplayMediumStyle}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                            </Grid>
                                         </Grid>
-                                        <StackPanel Margin="0,20,0,0">
+                                        <StackPanel Spacing="8">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
                                                     <ColumnDefinition Width="Auto"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Text="SHIFT PROGRESS" Style="{ThemeResource NexusStatusLabelStyle}"/>
-                                                <TextBlock Grid.Column="1" Style="{ThemeResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusTextSecondaryBrush}">
+                                                <TextBlock Text="SHIFT PROGRESS" Style="{StaticResource NexusStatusLabelStyle}"/>
+                                                <TextBlock Grid.Column="1" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusTextSecondaryBrush}">
                                                     <Run Text="{Binding Data.ProgressPercent, Converter={StaticResource Num}, ConverterParameter=F0}"/><Run Text="%"/>
                                                 </TextBlock>
                                             </Grid>
-                                            <ProgressBar Value="{Binding Data.ProgressPercent}" Style="{ThemeResource NexusProgressBarStyle}" Margin="0,8,0,0"/>
+                                            <ProgressBar Value="{Binding Data.ProgressPercent}" Style="{StaticResource NexusProgressBarStyle}"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
                             </mvux:FeedView.ValueTemplate>
-                            <mvux:FeedView.ProgressTemplate>
-                                <DataTemplate>
-                                    <ProgressRing IsActive="True" Width="24" Height="24" Margin="0,24" HorizontalAlignment="Center"/>
-                                </DataTemplate>
-                            </mvux:FeedView.ProgressTemplate>
                         </mvux:FeedView>
-                    </Grid>
+                    </StackPanel>
                 </Border>
 
-                <!-- MATERIAL INVENTORY Panel -->
-                <Border Grid.Column="4" Style="{ThemeResource NexusPanelBorderStyle}" Padding="20">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Ellipse Width="6" Height="6" Fill="{ThemeResource NexusWarningBrush}" VerticalAlignment="Center"/>
-                                <TextBlock Text="MATERIAL INVENTORY" Style="{ThemeResource NexusPanelTitleStyle}"/>
+                <!-- MATERIAL INVENTORY -->
+                <Border Grid.Column="{utu:Responsive Narrowest=0, Normal=2, Widest=3}" Grid.ColumnSpan="{utu:Responsive Narrowest=4, Normal=2, Widest=1}" Grid.Row="{utu:Responsive Narrowest=2, Normal=1, Widest=0}" Style="{StaticResource NexusPanelBorderStyle}" Padding="{StaticResource NexusPanelPadding}">
+                    <StackPanel Spacing="{StaticResource NexusGutter}">
+                        <Grid ColumnSpacing="12" MinHeight="28">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusWarningBrush}"/>
+                                <TextBlock Text="MATERIAL INVENTORY" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Button Grid.Column="2" Content="REORDER" Style="{ThemeResource NexusGhostButtonStyle}"/>
+                            <Button Grid.Column="1" Content="REORDER" Style="{StaticResource NexusGhostButtonStyle}"/>
                         </Grid>
-
-                        <mvux:FeedView Grid.Row="1" Source="{Binding Materials}" Margin="0,16,0,0">
+                        <mvux:FeedView Source="{Binding Materials}" Style="{StaticResource NexusFeedViewStyle}" Tag="No materials are tracked yet.">
                             <mvux:FeedView.ValueTemplate>
                                 <DataTemplate>
                                     <ItemsRepeater ItemsSource="{Binding Data}">
-                                        <ItemsRepeater.Layout>
-                                            <StackLayout Spacing="0"/>
-                                        </ItemsRepeater.Layout>
                                         <ItemsRepeater.ItemTemplate>
                                             <DataTemplate x:DataType="models:Material">
-                                                <Border BorderBrush="{ThemeResource NexusBorderPrimaryBrush}" BorderThickness="0,1,0,0" Padding="0,12">
-                                                    <Grid>
+                                                <Border Style="{StaticResource NexusRowBorderStyle}">
+                                                    <Grid ColumnSpacing="8">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBlock Text="{Binding Name}" Style="{ThemeResource NexusBodyStyle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
-                                                            <TextBlock Text="{Binding Status, Converter={StaticResource Upper}}" Style="{ThemeResource NexusStatusLabelStyle}" Foreground="{Binding Status, Converter={StaticResource StockBrush}}" HorizontalAlignment="Right"/>
-                                                            <TextBlock Style="{ThemeResource NexusLabelMonoStyle}" HorizontalAlignment="Right" Margin="0,4,0,0">
+                                                        <TextBlock Text="{Binding Name}" Style="{StaticResource NexusBodyStyle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                        <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
+                                                            <TextBlock Text="{Binding Status, Converter={StaticResource Upper}}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{Binding Status, Converter={StaticResource StockBrush}}" HorizontalAlignment="Right"/>
+                                                            <TextBlock Style="{StaticResource NexusLabelMonoStyle}" HorizontalAlignment="Right">
                                                                 <Run Text="{Binding InStock, Converter={StaticResource Num}, ConverterParameter=N0}"/><Run Text=" "/><Run Text="{Binding Unit}"/>
                                                             </TextBlock>
                                                         </StackPanel>
@@ -238,35 +199,22 @@
                                     </ItemsRepeater>
                                 </DataTemplate>
                             </mvux:FeedView.ValueTemplate>
-                            <mvux:FeedView.ProgressTemplate>
-                                <DataTemplate>
-                                    <ProgressRing IsActive="True" Width="24" Height="24" Margin="0,24" HorizontalAlignment="Center"/>
-                                </DataTemplate>
-                            </mvux:FeedView.ProgressTemplate>
-                            <mvux:FeedView.NoneTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="No materials tracked" Style="{ThemeResource NexusTableCellStyle}" Margin="0,24" HorizontalAlignment="Center"/>
-                                </DataTemplate>
-                            </mvux:FeedView.NoneTemplate>
                         </mvux:FeedView>
-                    </Grid>
+                    </StackPanel>
                 </Border>
             </Grid>
 
-            <!-- Bottom Row: Line Status Detail (data-driven cards) -->
-            <Border Grid.Row="1" Style="{ThemeResource NexusPanelBorderStyle}" Padding="20">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Ellipse Width="6" Height="6" Fill="{ThemeResource NexusSuccessBrush}" VerticalAlignment="Center"/>
-                        <TextBlock Text="LINE STATUS DETAIL" Style="{ThemeResource NexusPanelTitleStyle}"/>
-                    </StackPanel>
-
-                    <mvux:FeedView Grid.Row="1" Source="{Binding Lines}" Margin="0,16,0,0">
+            <!-- LINE STATUS DETAIL: cards flow with the width (UniformGridLayout) -->
+            <Border Style="{StaticResource NexusPanelBorderStyle}" Padding="{StaticResource NexusPanelPadding}">
+                <StackPanel Spacing="{StaticResource NexusGutter}">
+                    <Grid ColumnSpacing="12" MinHeight="28">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusSuccessBrush}"/>
+                            <TextBlock Text="LINE STATUS DETAIL" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Grid>
+                    <mvux:FeedView Source="{Binding Lines}" Style="{StaticResource NexusFeedViewStyle}" Tag="No production lines are reporting.">
                         <mvux:FeedView.ValueTemplate>
                             <DataTemplate>
                                 <ItemsRepeater ItemsSource="{Binding Data}">
@@ -275,72 +223,61 @@
                                     </ItemsRepeater.Layout>
                                     <ItemsRepeater.ItemTemplate>
                                         <DataTemplate x:DataType="models:ProductionLine">
-                                            <Border Style="{ThemeResource NexusCardBorderStyle}">
-                                                <Grid>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                    </Grid.RowDefinitions>
+                                            <Border Style="{StaticResource NexusCardBorderStyle}">
+                                                <StackPanel Spacing="12">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <Border BorderBrush="{ThemeResource NexusBorderSecondaryBrush}" BorderThickness="1" Padding="6,4">
-                                                            <TextBlock Text="{Binding Id}" Style="{ThemeResource NexusLabelMonoStyle}"/>
+                                                        <Border Style="{StaticResource NexusIdChipStyle}" Padding="6,4">
+                                                            <TextBlock Text="{Binding Id}" Style="{StaticResource NexusLabelMonoStyle}"/>
                                                         </Border>
                                                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4">
-                                                            <Ellipse Width="6" Height="6" Fill="{Binding Status, Converter={StaticResource StatusBrush}}" VerticalAlignment="Center"/>
-                                                            <TextBlock Text="{Binding Status, Converter={StaticResource StatusText}}" Style="{ThemeResource NexusStatusLabelStyle}" Foreground="{Binding Status, Converter={StaticResource StatusBrush}}"/>
+                                                            <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{Binding Status, Converter={StaticResource StatusBrush}}"/>
+                                                            <TextBlock Text="{Binding Status, Converter={StaticResource StatusText}}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{Binding Status, Converter={StaticResource StatusBrush}}" VerticalAlignment="Center"/>
                                                         </StackPanel>
                                                     </Grid>
-                                                    <TextBlock Grid.Row="1" Text="{Binding Name}" Style="{ThemeResource NexusCaptionStyle}" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
-                                                    <StackPanel Grid.Row="2" Margin="0,12,0,0" Spacing="4">
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <TextBlock Text="OUTPUT" Style="{ThemeResource NexusStatusLabelStyle}"/>
-                                                            <TextBlock Grid.Column="1" Style="{ThemeResource NexusTableCellStyle}">
-                                                                <Run Text="{Binding OutputPercent, Converter={StaticResource Num}, ConverterParameter=F0}"/><Run Text="%"/>
-                                                            </TextBlock>
-                                                        </Grid>
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <TextBlock Text="TEMP" Style="{ThemeResource NexusStatusLabelStyle}"/>
-                                                            <TextBlock Grid.Column="1" Style="{ThemeResource NexusTableCellStyle}">
-                                                                <Run Text="{Binding Temperature, Converter={StaticResource Num}, ConverterParameter=F1}"/><Run Text="°C"/>
-                                                            </TextBlock>
-                                                        </Grid>
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                            <TextBlock Text="PRESSURE" Style="{ThemeResource NexusStatusLabelStyle}"/>
-                                                            <TextBlock Grid.Column="1" Style="{ThemeResource NexusTableCellStyle}">
-                                                                <Run Text="{Binding Pressure, Converter={StaticResource Num}, ConverterParameter=F1}"/><Run Text=" bar"/>
-                                                            </TextBlock>
-                                                        </Grid>
-                                                    </StackPanel>
-                                                    <Grid Grid.Row="3" Margin="0,12,0,0">
-                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                        <Button Content="DETAILS" Style="{ThemeResource NexusGhostButtonStyle}" HorizontalAlignment="Stretch"/>
-                                                        <Button Grid.Column="2" Content="CONTROL" Style="{ThemeResource NexusGhostButtonStyle}" HorizontalAlignment="Stretch"/>
-                                                    </Grid>
+                                                    <TextBlock Text="{Binding Name}" Style="{StaticResource NexusCaptionStyle}" TextTrimming="CharacterEllipsis" Margin="0,-4,0,0"/>
+                                                    <StackPanel Spacing="4">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="OUTPUT" Style="{StaticResource NexusStatusLabelStyle}" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Style="{StaticResource NexusTableCellStyle}">
+                                                        <Run Text="{Binding OutputPercent, Converter={StaticResource Num}, ConverterParameter=F0}"/><Run Text="%"/>
+                                                    </TextBlock>
                                                 </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="TEMP" Style="{StaticResource NexusStatusLabelStyle}" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Style="{StaticResource NexusTableCellStyle}">
+                                                        <Run Text="{Binding Temperature, Converter={StaticResource Num}, ConverterParameter=F1}"/><Run Text="°C"/>
+                                                    </TextBlock>
+                                                </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="PRESSURE" Style="{StaticResource NexusStatusLabelStyle}" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Style="{StaticResource NexusTableCellStyle}">
+                                                        <Run Text="{Binding Pressure, Converter={StaticResource Num}, ConverterParameter=F1}"/><Run Text=" bar"/>
+                                                    </TextBlock>
+                                                </Grid>
+                                                    </StackPanel>
+                                                    <Grid ColumnSpacing="8">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                        <Button Content="DETAILS" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Stretch"/>
+                                                        <Button Grid.Column="1" Content="CONTROL" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Stretch"/>
+                                                    </Grid>
+                                                </StackPanel>
                                             </Border>
                                         </DataTemplate>
                                     </ItemsRepeater.ItemTemplate>
                                 </ItemsRepeater>
                             </DataTemplate>
                         </mvux:FeedView.ValueTemplate>
-                        <mvux:FeedView.ProgressTemplate>
-                            <DataTemplate>
-                                <ProgressRing IsActive="True" Width="24" Height="24" Margin="0,24" HorizontalAlignment="Center"/>
-                            </DataTemplate>
-                        </mvux:FeedView.ProgressTemplate>
                     </mvux:FeedView>
-                </Grid>
+                </StackPanel>
             </Border>
-        </Grid>
+        </StackPanel>
     </ScrollViewer>
 </Page>
