@@ -1,0 +1,18 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Build an industrial control system dashboard for Uno Platform, a SCADA-style monitoring console:\n- a header with the NEXUS logo, a live system clock and a pulsing CONNECTED indicator, and a footer status bar;\n- five tabs: Overview, Production, Analytics, Maintenance and Settings;\n- Overview: throughput, efficiency, uptime and energy KPI cards with sparklines and trends, a production lines table, a network topology diagram and a system log of recent alerts;\n- Production: a batch queue with priorities, the current shift's progress, material inventory and per-line status cards;\n- Analytics: OEE, MTBF, MTTR and first pass yield cards with sparklines, a 7-day production trend chart against its target, a defect breakdown and a line comparison matrix;\n- Maintenance: work orders, spare parts stock and equipment health cards;\n- Settings: system preferences, network configuration and user management;\n- loading, error and empty states on every data surface, a dark industrial look in Space Grotesk and IBM Plex Mono, and a light theme.\n\nStack: Uno Platform single project, MVUX with FeedViews, Navigation Extensions with a Toolkit TabBar, Material, LiveCharts for the analytics charts; desktop."
+    },
+    {
+      "role": "assistant",
+      "content": "Nexus is built and running: the five tabs load their data from the mock service, the clock ticks and the connection dot pulses."
+    }
+  ],
+  "suggestedPrompts": [
+    "Refresh the Overview KPIs every five seconds",
+    "Add a sixth production line, D1, to the mock service",
+    "Add a dark and light theme toggle to the header",
+    "Make the VIEW ALL button open a full production lines page"
+  ]
+}

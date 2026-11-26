@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.platform.uno/sample/v1",
+  "id": "nexus",
+  "displayName": "Nexus",
+  "description": "Nexus is an industrial SCADA-style monitoring console for Uno Platform. Five tabs under one header and footer (Overview, Production, Analytics, Maintenance and Settings) show KPIs with sparklines, production lines, a batch queue, shift progress, material and spare-part stock, maintenance work orders, equipment health, OEE metrics and a 7-day production trend. Each page has an MVUX model whose feeds come from a mock service and are shown in FeedViews with progress, error, empty and value states; a Toolkit TabBar drives region navigation. The Analytics charts use LiveCharts 2, the Overview sparklines are plain XAML shapes, and the look (Space Grotesk, IBM Plex Mono, dark and light brushes) comes from one theme dictionary. It uses MVUX, Navigation Extensions, the Toolkit and Material.",
+  "platforms": [
+    "desktop"
+  ],
+  "sourcePath": "Nexus/Nexus.csproj",
+  "iconUrl": "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/icon.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/overview-desktop.png",
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/analytics-desktop.png",
+    "https://raw.githubusercontent.com/noknowscode/nexus/studio/.studiolive/screenshots/production-desktop.png"
+  ],
+  "showcase": {
+    "summary": "An industrial SCADA-style monitoring console with five tabs, MVUX feeds and LiveCharts analytics.",
+    "type": "showcase",
+    "status": "preview",
+    "owner": [
+      "noknowscode"
+    ],
+    "industry": "Manufacturing and industrial operations",
+    "goals": [
+      "MVUX models per page, with feeds shown in FeedViews that cover progress, error, empty and value states",
+      "Region navigation from a Toolkit TabBar into a content region, with nested routes under a shell",
+      "LiveCharts 2 line charts bound from an MVUX model, next to sparklines drawn with plain XAML shapes",
+      "A custom dark and light theme dictionary with bundled fonts and lightweight styling of the TabBar",
+      "Chrome details in code-behind: a live clock and a keyframed connection pulse"
+    ],
+    "tags": [
+      "mvux",
+      "navigation",
+      "toolkit",
+      "material",
+      "livecharts",
+      "charts",
+      "dashboard",
+      "theming",
+      "localization"
+    ]
+  }
+}
