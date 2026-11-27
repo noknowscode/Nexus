@@ -3,6 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mvux="using:Uno.Extensions.Reactive.UI"
       xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
       xmlns:conv="using:Nexus.Converters"
       xmlns:models="using:Nexus.Models"
       Background="{ThemeResource NexusBackgroundPrimaryBrush}">
@@ -15,6 +16,7 @@
         <conv:WorkOrderStatusBrushConverter x:Key="WoStatusBrush"/>
         <conv:StockStatusBrushConverter x:Key="StockBrush"/>
         <conv:HealthBrushConverter x:Key="HealthBrush"/>
+        <conv:EmptyToCollapsedConverter x:Key="EmptyToCollapsed"/>
     </Page.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -40,7 +42,7 @@
                                 <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusWarningBrush}"/>
                                 <TextBlock x:Uid="Pages_Maintenance_WorkOrders" Text="WORK ORDERS" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Button Grid.Column="1" Content="+ NEW ORDER" Style="{StaticResource NexusGhostButtonStyle}"/>
+                            <Button Grid.Column="1" Content="+ NEW ORDER" Style="{StaticResource NexusGhostButtonStyle}" uen:Navigation.Request="!NewWorkOrder"/>
                         </Grid>
                         <StackPanel>
                             <Grid ColumnSpacing="8" Margin="0,0,0,8">
@@ -112,8 +114,10 @@
                                 <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusWarningBrush}"/>
                                 <TextBlock Text="SPARE PARTS" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Button Grid.Column="1" Content="ORDER" Style="{StaticResource NexusGhostButtonStyle}"/>
+                            <Button Grid.Column="1" Content="ORDER" Style="{StaticResource NexusGhostButtonStyle}" Command="{Binding OrderParts}"/>
                         </Grid>
+                        <TextBlock Text="{Binding PartsStatus}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusSuccessBrush}"
+                                   TextWrapping="Wrap" Visibility="{Binding PartsStatus, Converter={StaticResource EmptyToCollapsed}}"/>
                         <mvux:FeedView Source="{Binding SpareParts}" Style="{StaticResource NexusFeedViewStyle}" Tag="No spare parts in stock records.">
                             <mvux:FeedView.ValueTemplate>
                                 <DataTemplate>
@@ -154,8 +158,10 @@
                             <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusSuccessBrush}"/>
                             <TextBlock Text="EQUIPMENT HEALTH MONITORING" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
-                        <Button Grid.Column="1" Content="SCHEDULE SERVICE" Style="{StaticResource NexusGhostButtonStyle}"/>
+                        <Button Grid.Column="1" Content="SCHEDULE SERVICE" Style="{StaticResource NexusGhostButtonStyle}" Command="{Binding ScheduleService}"/>
                     </Grid>
+                    <TextBlock Text="{Binding ServiceStatus}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusSuccessBrush}"
+                               TextWrapping="Wrap" Visibility="{Binding ServiceStatus, Converter={StaticResource EmptyToCollapsed}}"/>
                     <mvux:FeedView Source="{Binding Equipment}" Style="{StaticResource NexusFeedViewStyle}" Tag="No equipment is registered for monitoring.">
                         <mvux:FeedView.ValueTemplate>
                             <DataTemplate>

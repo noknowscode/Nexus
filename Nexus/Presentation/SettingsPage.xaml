@@ -3,6 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mvux="using:Uno.Extensions.Reactive.UI"
       xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
       xmlns:conv="using:Nexus.Converters"
       xmlns:models="using:Nexus.Models"
       Background="{ThemeResource NexusBackgroundPrimaryBrush}">
@@ -11,6 +12,9 @@
         <conv:DateConverter x:Key="Date"/>
         <conv:EnumUpperConverter x:Key="Upper"/>
         <conv:UserStatusBrushConverter x:Key="UserStatusBrush"/>
+        <conv:NumberFormatConverter x:Key="Num"/>
+        <conv:OkBrushConverter x:Key="OkBrush"/>
+        <conv:EmptyToCollapsedConverter x:Key="EmptyToCollapsed"/>
     </Page.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -27,7 +31,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- SYSTEM PREFERENCES (settings feed) -->
+                <!-- SYSTEM PREFERENCES: each toggle saves to the service as it changes -->
                 <Border Grid.Column="{utu:Responsive Narrowest=0, Wide=0}" Grid.ColumnSpan="{utu:Responsive Narrowest=2, Wide=1}" Grid.Row="{utu:Responsive Narrowest=0, Wide=0}" Style="{StaticResource NexusPanelBorderStyle}" Padding="{StaticResource NexusPanelPadding}">
                     <StackPanel Spacing="12">
                         <Grid ColumnSpacing="12" MinHeight="28">
@@ -48,7 +52,7 @@
                                                     <TextBlock Text="Automatic Backup" Style="{StaticResource NexusBodyStyle}"/>
                                                     <TextBlock Text="Schedule daily backups of system data" Style="{StaticResource NexusCaptionStyle}" TextWrapping="Wrap"/>
                                                 </StackPanel>
-                                                <ToggleSwitch Grid.Column="1" IsOn="{Binding Data.AutoBackup}" VerticalAlignment="Center" MinWidth="0" OnContent="" OffContent=""/>
+                                                <ToggleSwitch Grid.Column="1" IsOn="{Binding Parent.AutoBackup, Mode=TwoWay}" VerticalAlignment="Center" MinWidth="0" OnContent="" OffContent=""/>
                                             </Grid>
                                         </Border>
                                         <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
@@ -58,7 +62,7 @@
                                                     <TextBlock Text="Email Alerts" Style="{StaticResource NexusBodyStyle}"/>
                                                     <TextBlock Text="Receive critical alerts via email" Style="{StaticResource NexusCaptionStyle}" TextWrapping="Wrap"/>
                                                 </StackPanel>
-                                                <ToggleSwitch Grid.Column="1" IsOn="{Binding Data.EmailAlerts}" VerticalAlignment="Center" MinWidth="0" OnContent="" OffContent=""/>
+                                                <ToggleSwitch Grid.Column="1" IsOn="{Binding Parent.EmailAlerts, Mode=TwoWay}" VerticalAlignment="Center" MinWidth="0" OnContent="" OffContent=""/>
                                             </Grid>
                                         </Border>
                                         <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
@@ -68,7 +72,7 @@
                                                     <TextBlock Text="Sound Alerts" Style="{StaticResource NexusBodyStyle}"/>
                                                     <TextBlock Text="Play audio for system warnings" Style="{StaticResource NexusCaptionStyle}" TextWrapping="Wrap"/>
                                                 </StackPanel>
-                                                <ToggleSwitch Grid.Column="1" IsOn="{Binding Data.SoundAlerts}" VerticalAlignment="Center" MinWidth="0" OnContent="" OffContent=""/>
+                                                <ToggleSwitch Grid.Column="1" IsOn="{Binding Parent.SoundAlerts, Mode=TwoWay}" VerticalAlignment="Center" MinWidth="0" OnContent="" OffContent=""/>
                                             </Grid>
                                         </Border>
                                         <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
@@ -105,69 +109,87 @@
                                 </DataTemplate>
                             </mvux:FeedView.ValueTemplate>
                         </mvux:FeedView>
+                        <TextBlock Text="{Binding PreferencesStatus}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusSuccessBrush}"
+                                   Visibility="{Binding PreferencesStatus, Converter={StaticResource EmptyToCollapsed}}"/>
                     </StackPanel>
                 </Border>
 
-                <!-- NETWORK CONFIGURATION (static device config) -->
+                <!-- NETWORK CONFIGURATION: APPLY validates and saves the endpoints, TEST checks the saved one -->
                 <Border Grid.Column="{utu:Responsive Narrowest=0, Wide=1}" Grid.ColumnSpan="{utu:Responsive Narrowest=2, Wide=1}" Grid.Row="{utu:Responsive Narrowest=1, Wide=0}" Style="{StaticResource NexusPanelBorderStyle}" Padding="{StaticResource NexusPanelPadding}">
                     <StackPanel Spacing="12">
-                        <Grid ColumnSpacing="12" MinHeight="28">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Grid ColumnSpacing="8" MinHeight="28">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                                 <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusSuccessBrush}"/>
                                 <TextBlock Text="NETWORK CONFIGURATION" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Button Grid.Column="1" Content="TEST" Style="{StaticResource NexusGhostButtonStyle}"/>
+                            <Button Grid.Column="1" Content="APPLY" Style="{StaticResource NexusGhostButtonStyle}" Command="{Binding ApplyNetwork}"/>
+                            <Button Grid.Column="2" Content="TEST" Style="{StaticResource NexusGhostButtonStyle}" Command="{Binding TestConnection}"/>
                         </Grid>
                         <StackPanel>
-                        <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="SCADA SERVER ADDRESS" Style="{StaticResource NexusStatusLabelStyle}"/>
-                                <TextBox Style="{StaticResource NexusTextBoxStyle}" Text="192.168.1.100"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="PORT" Style="{StaticResource NexusStatusLabelStyle}"/>
-                                <TextBox Style="{StaticResource NexusTextBoxStyle}" Text="502"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="DATABASE SERVER" Style="{StaticResource NexusStatusLabelStyle}"/>
-                                <TextBox Style="{StaticResource NexusTextBoxStyle}" Text="db.nexus.local"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="CONNECTION STATUS" Style="{StaticResource NexusStatusLabelStyle}"/>
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <Ellipse Width="8" Height="8" Fill="{ThemeResource NexusSuccessBrush}" VerticalAlignment="Center"/>
-                                    <TextBlock Text="All systems connected" Style="{StaticResource NexusBodyStyle}" Foreground="{ThemeResource NexusSuccessBrush}"/>
+                            <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="SCADA SERVER ADDRESS" Style="{StaticResource NexusStatusLabelStyle}"/>
+                                    <TextBox Style="{StaticResource NexusTextBoxStyle}" Text="{Binding ScadaAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 </StackPanel>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0" Spacing="4" HorizontalAlignment="Center">
-                                    <TextBlock Text="LATENCY" Style="{StaticResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="12 ms" Style="{StaticResource NexusDisplayMediumStyle}" HorizontalAlignment="Center"/>
+                            </Border>
+                            <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="PORT" Style="{StaticResource NexusStatusLabelStyle}"/>
+                                    <TextBox Style="{StaticResource NexusTextBoxStyle}" Text="{Binding Port, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" InputScope="Number"/>
                                 </StackPanel>
-                                <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Center">
-                                    <TextBlock Text="UPTIME" Style="{StaticResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="99.9%" Style="{StaticResource NexusDisplayMediumStyle}" HorizontalAlignment="Center"/>
+                            </Border>
+                            <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="DATABASE SERVER" Style="{StaticResource NexusStatusLabelStyle}"/>
+                                    <TextBox Style="{StaticResource NexusTextBoxStyle}" Text="{Binding DatabaseServer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 </StackPanel>
-                                <StackPanel Grid.Column="2" Spacing="4" HorizontalAlignment="Center">
-                                    <TextBlock Text="PACKETS" Style="{StaticResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="0 lost" Style="{StaticResource NexusDisplayMediumStyle}" HorizontalAlignment="Center"/>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
+                            </Border>
+                            <TextBlock Text="{Binding NetworkError}" Style="{StaticResource NexusCaptionStyle}" Foreground="{ThemeResource NexusDangerBrush}"
+                                       TextWrapping="Wrap" Margin="0,0,0,12" Visibility="{Binding NetworkError, Converter={StaticResource EmptyToCollapsed}}"/>
+                            <TextBlock Text="{Binding NetworkStatus}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusSuccessBrush}"
+                                       TextWrapping="Wrap" Margin="0,0,0,12" Visibility="{Binding NetworkStatus, Converter={StaticResource EmptyToCollapsed}}"/>
+                            <mvux:FeedView Source="{Binding Connection}" Style="{StaticResource NexusFeedViewStyle}" Tag="No connection test has run yet.">
+                                <mvux:FeedView.ValueTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
+                                                <StackPanel Spacing="8">
+                                                    <TextBlock Text="CONNECTION STATUS" Style="{StaticResource NexusStatusLabelStyle}"/>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <Ellipse Width="8" Height="8" Fill="{Binding Data.Connected, Converter={StaticResource OkBrush}}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="{Binding Data.Summary}" Style="{StaticResource NexusBodyStyle}" Foreground="{Binding Data.Connected, Converter={StaticResource OkBrush}}" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                    <TextBlock Style="{StaticResource NexusCaptionMonoStyle}">
+                                                        <Run Text="LAST TEST "/><Run Text="{Binding Data.CheckedAt, Converter={StaticResource Date}, ConverterParameter='HH:mm:ss'}"/>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Style="{StaticResource NexusRowBorderStyle}" Padding="0,16">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="4" HorizontalAlignment="Center">
+                                                <TextBlock Text="LATENCY" Style="{StaticResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
+                                                <TextBlock Style="{StaticResource NexusDisplayMediumStyle}" HorizontalAlignment="Center"><Run Text="{Binding Data.LatencyMs}"/><Run Text=" ms"/></TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Center">
+                                                <TextBlock Text="UPTIME" Style="{StaticResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
+                                                <TextBlock Style="{StaticResource NexusDisplayMediumStyle}" HorizontalAlignment="Center"><Run Text="{Binding Data.UptimePercent, Converter={StaticResource Num}, ConverterParameter=F1}"/><Run Text="%"/></TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Spacing="4" HorizontalAlignment="Center">
+                                                <TextBlock Text="PACKETS" Style="{StaticResource NexusStatusLabelStyle}" HorizontalAlignment="Center"/>
+                                                <TextBlock Style="{StaticResource NexusDisplayMediumStyle}" HorizontalAlignment="Center"><Run Text="{Binding Data.PacketsLost}"/><Run Text=" lost"/></TextBlock>
+                                            </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </mvux:FeedView.ValueTemplate>
+                            </mvux:FeedView>
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -182,7 +204,8 @@
                             <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusInfoBrush}"/>
                             <TextBlock Text="USER MANAGEMENT" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
-                        <Button Grid.Column="1" Content="+ ADD USER" Style="{StaticResource NexusGhostButtonStyle}"/>
+                        <Button Grid.Column="1" Content="+ ADD USER" Style="{StaticResource NexusGhostButtonStyle}"
+                                uen:Navigation.Request="!UserEditor" uen:Navigation.Data="{Binding BlankUser}"/>
                     </Grid>
                     <StackPanel>
                         <Grid ColumnSpacing="8" Margin="0,0,0,8">
@@ -234,7 +257,8 @@
                                                             <TextBlock Text="{Binding Status, Converter={StaticResource Upper}}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{Binding Status, Converter={StaticResource UserStatusBrush}}" VerticalAlignment="Center"/>
                                                         </StackPanel>
                                                         <Grid Grid.Column="6" Width="{StaticResource NexusColumnS}">
-                                                            <Button Content="EDIT" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Left"/>
+                                                            <Button Content="EDIT" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Left"
+                                                                    uen:Navigation.Request="!UserEditor" uen:Navigation.Data="{Binding}"/>
                                                         </Grid>
                                                     </Grid>
                                                 </Border>

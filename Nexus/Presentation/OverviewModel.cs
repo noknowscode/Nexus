@@ -1,5 +1,7 @@
-using Windows.Foundation;
+using CommunityToolkit.Mvvm.Messaging;
 using Nexus.Services;
+using Uno.Extensions.Reactive.Messaging;
+using Windows.Foundation;
 
 namespace Nexus.Presentation;
 
@@ -7,15 +9,28 @@ namespace Nexus.Presentation;
 /// MVUX model for the Overview dashboard. Async data is exposed as feeds sourced from
 /// <see cref="INexusService"/>; the generated <c>OverviewViewModel</c> bridges them to XAML.
 /// </summary>
-public partial record OverviewModel(INexusService Nexus)
+public partial record OverviewModel(INexusService Nexus, IMessenger Messenger)
 {
     // Single read-only record -> IFeed; surfaced through a FeedView (loading/error/value).
     public IFeed<DashboardMetrics> Metrics => Feed.Async(Nexus.GetDashboardMetricsAsync);
 
     // Read-only collections -> IListFeed; surfaced through FeedView + ItemsRepeater.
-    public IListFeed<ProductionLine> ProductionLines => ListFeed.Async(Nexus.GetProductionLinesAsync);
+    // Lines follow start/stop actions taken on the Production page.
+    public IListState<ProductionLine> ProductionLines => ListState.Async(this, Nexus.GetProductionLinesAsync).Observe(Messenger, l => l.Id);
 
     public IListFeed<Alert> RecentAlerts => ListFeed.Async(ct => Nexus.GetRecentAlertsAsync(ct));
+
+    /// <summary>Outcome of the last COPY CSV, shown next to the system log title.</summary>
+    public IState<string> LogStatus => State.Value(this, () => string.Empty);
+
+    /// <summary>COPY CSV: puts the system log on the clipboard as CSV.</summary>
+    public async ValueTask CopyLog(CancellationToken ct)
+    {
+        var recentAlerts = await Nexus.GetRecentAlertsAsync(ct);
+        var rows = recentAlerts.Select(a => $"{a.Timestamp:yyyy-MM-dd HH:mm:ss},{a.Type},\"{a.Message.Replace("\"", "\"\"")}\"");
+        await ClipboardCsv.CopyAsync("timestamp,type,message", rows);
+        await LogStatus.SetAsync($"{recentAlerts.Count} events copied", ct);
+    }
 
     // --- KPI card sparklines ---
     // Rendered as native Polyline (line) + Polygon (area) inside a Viewbox. This draws reliably at

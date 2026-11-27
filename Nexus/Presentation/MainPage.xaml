@@ -88,14 +88,16 @@
                 <Ellipse Grid.Column="0" Width="3" Height="3" Fill="{ThemeResource NexusTextSecondaryBrush}"
                          VerticalAlignment="Center" Margin="0,0,16,0"
                          Visibility="{utu:Responsive Narrow=Collapsed, Normal=Visible}"/>
-                <!-- Tabs share the strip width. On phones five labels do not fit, so the strip gets a
-                     readable minimum width (NexusTabStripMinWidthCompact) and scrolls sideways. -->
+                <!-- Tabs share the strip width. Below Wide (800) the 32px tab gaps truncate the labels, so
+                     the gaps go and the strip gets a minimum width (NexusTabStripMinWidthCompact); on
+                     phones it scrolls sideways and the selected tab is brought into view (code-behind). -->
                 <ScrollViewer Grid.Column="1"
-                              HorizontalScrollMode="{utu:Responsive Narrow=Enabled, Normal=Disabled}"
-                              HorizontalScrollBarVisibility="{utu:Responsive Narrow=Hidden, Normal=Disabled}"
+                              HorizontalScrollMode="{utu:Responsive Narrow=Enabled, Wide=Disabled}"
+                              HorizontalScrollBarVisibility="{utu:Responsive Narrow=Hidden, Wide=Disabled}"
                               VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
             <utu:TabBar x:Name="MainTabBar"
-                        MinWidth="{utu:Responsive Narrow={StaticResource NexusTabStripMinWidthCompact}, Normal=0}"
+                        SelectionChanged="OnTabSelectionChanged"
+                        MinWidth="{utu:Responsive Narrow={StaticResource NexusTabStripMinWidthCompact}, Wide=0}"
                         uen:Region.Attached="True"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
@@ -119,35 +121,35 @@
                                 FontFamily="{StaticResource NexusMonoFont}"
                                 FontSize="{StaticResource NexusFontSizeLabel}"
                                 Padding="{StaticResource NexusTabPadding}"
-                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Normal={StaticResource NexusTabMargin}}"/>
+                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Wide={StaticResource NexusTabMargin}}"/>
                 <utu:TabBarItem x:Name="ProductionTab" x:Uid="Shell_Tab_Production"
                                 uen:Region.Name="Production" IsSelectable="True"
                                 Content="PRODUCTION"
                                 FontFamily="{StaticResource NexusMonoFont}"
                                 FontSize="{StaticResource NexusFontSizeLabel}"
                                 Padding="{StaticResource NexusTabPadding}"
-                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Normal={StaticResource NexusTabMargin}}"/>
+                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Wide={StaticResource NexusTabMargin}}"/>
                 <utu:TabBarItem x:Name="AnalyticsTab" x:Uid="Shell_Tab_Analytics"
                                 uen:Region.Name="Analytics" IsSelectable="True"
                                 Content="ANALYTICS"
                                 FontFamily="{StaticResource NexusMonoFont}"
                                 FontSize="{StaticResource NexusFontSizeLabel}"
                                 Padding="{StaticResource NexusTabPadding}"
-                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Normal={StaticResource NexusTabMargin}}"/>
+                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Wide={StaticResource NexusTabMargin}}"/>
                 <utu:TabBarItem x:Name="MaintenanceTab" x:Uid="Shell_Tab_Maintenance"
                                 uen:Region.Name="Maintenance" IsSelectable="True"
                                 Content="MAINTENANCE"
                                 FontFamily="{StaticResource NexusMonoFont}"
                                 FontSize="{StaticResource NexusFontSizeLabel}"
                                 Padding="{StaticResource NexusTabPadding}"
-                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Normal={StaticResource NexusTabMargin}}"/>
+                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Wide={StaticResource NexusTabMargin}}"/>
                 <utu:TabBarItem x:Name="SettingsTab" x:Uid="Shell_Tab_Settings"
                                 uen:Region.Name="Settings" IsSelectable="True"
                                 Content="SETTINGS"
                                 FontFamily="{StaticResource NexusMonoFont}"
                                 FontSize="{StaticResource NexusFontSizeLabel}"
                                 Padding="{StaticResource NexusTabPadding}"
-                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Normal={StaticResource NexusTabMargin}}"/>
+                                Margin="{utu:Responsive Narrow={StaticResource NexusTabMarginCompact}, Wide={StaticResource NexusTabMargin}}"/>
             </utu:TabBar>
                 </ScrollViewer>
             </Grid>

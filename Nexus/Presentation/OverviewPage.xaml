@@ -3,6 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mvux="using:Uno.Extensions.Reactive.UI"
       xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
       xmlns:conv="using:Nexus.Converters"
       xmlns:models="using:Nexus.Models"
       Background="{ThemeResource NexusBackgroundPrimaryBrush}">
@@ -15,6 +16,7 @@
         <conv:LineStatusBrushConverter x:Key="StatusBrush"/>
         <conv:AlertBrushConverter x:Key="AlertBrush"/>
         <conv:TimeConverter x:Key="Time"/>
+        <conv:EmptyToCollapsedConverter x:Key="EmptyToCollapsed"/>
     </Page.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -263,7 +265,7 @@
                                 <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusSuccessBrush}"/>
                                 <TextBlock x:Uid="Pages_Overview_ProductionLines" Text="PRODUCTION LINES" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Button Grid.Column="1" Content="VIEW ALL" Style="{StaticResource NexusGhostButtonStyle}"/>
+                            <Button Grid.Column="1" Content="VIEW ALL" Style="{StaticResource NexusGhostButtonStyle}" uen:Navigation.Request="Production"/>
                         </Grid>
                         <StackPanel>
                             <Grid ColumnSpacing="8" Margin="0,0,0,8">
@@ -373,8 +375,10 @@
                             <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusInfoBrush}"/>
                             <TextBlock Text="SYSTEM LOG" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
-                        <Button Grid.Column="1" Content="EXPORT" Style="{StaticResource NexusGhostButtonStyle}"/>
+                        <Button Grid.Column="1" Content="COPY CSV" Style="{StaticResource NexusGhostButtonStyle}" Command="{Binding CopyLog}"/>
                     </Grid>
+                    <TextBlock Text="{Binding LogStatus}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusSuccessBrush}"
+                               TextWrapping="Wrap" Visibility="{Binding LogStatus, Converter={StaticResource EmptyToCollapsed}}"/>
                     <mvux:FeedView Source="{Binding RecentAlerts}" Style="{StaticResource NexusFeedViewStyle}" Tag="No events logged yet.">
                         <mvux:FeedView.ValueTemplate>
                             <DataTemplate>

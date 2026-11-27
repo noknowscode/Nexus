@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using CommunityToolkit.Mvvm.Messaging;
 using Nexus.Services;
 
 namespace Nexus;
@@ -45,12 +46,14 @@ public partial class App : Application
                 })
                 .ConfigureServices((context, services) =>
                 {
+                    services.AddSingleton<IMessenger, WeakReferenceMessenger>();
                     services.AddSingleton<INexusService, MockNexusService>();
                 })
                 // Pairs each MVUX Model with its generated ViewModel when a route resolves.
                 .UseNavigation(ReactiveViewModelMappings.ViewModelMappings, RegisterRoutes)
             );
         MainWindow = builder.Window;
+        ClipboardCsv.Initialize(Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread());
 
 #if DEBUG
         MainWindow.UseStudio();
@@ -69,6 +72,8 @@ public partial class App : Application
     //       "Analytics"   -> AnalyticsPage
     //       "Maintenance" -> MaintenancePage
     //       "Settings"    -> SettingsPage
+    //     "NewBatch", "NewWorkOrder", "UserEditor" (data: User), "LineDetails" (data: ProductionLine)
+    //                     -> ContentDialogs
     private static void RegisterRoutes(IViewRegistry views, IRouteRegistry routes)
     {
         views.Register(
@@ -81,7 +86,11 @@ public partial class App : Application
             new ViewMap<ProductionPage, ProductionModel>(),
             new ViewMap<AnalyticsPage, AnalyticsModel>(),
             new ViewMap<MaintenancePage, MaintenanceModel>(),
-            new ViewMap<SettingsPage, SettingsModel>()
+            new ViewMap<SettingsPage, SettingsModel>(),
+            new ViewMap<NewBatchDialog, NewBatchModel>(),
+            new ViewMap<NewWorkOrderDialog, NewWorkOrderModel>(),
+            new DataViewMap<UserEditorDialog, UserEditorModel, User>(),
+            new DataViewMap<LineDetailsDialog, LineDetailsModel, ProductionLine>()
         );
 
         routes.Register(
@@ -96,7 +105,12 @@ public partial class App : Application
                             new RouteMap("Analytics", View: views.FindByViewModel<AnalyticsModel>()),
                             new RouteMap("Maintenance", View: views.FindByViewModel<MaintenanceModel>()),
                             new RouteMap("Settings", View: views.FindByViewModel<SettingsModel>())
-                        ])
+                        ]),
+                    // Dialogs, opened with the "!" qualifier (e.g. Navigation.Request="!NewBatch").
+                    new RouteMap("NewBatch", View: views.FindByViewModel<NewBatchModel>()),
+                    new RouteMap("NewWorkOrder", View: views.FindByViewModel<NewWorkOrderModel>()),
+                    new RouteMap("UserEditor", View: views.FindByViewModel<UserEditorModel>()),
+                    new RouteMap("LineDetails", View: views.FindByViewModel<LineDetailsModel>())
                 ])
         );
     }

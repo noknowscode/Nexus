@@ -1,0 +1,39 @@
+<ContentDialog x:Class="Nexus.Presentation.LineDetailsDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:conv="using:Nexus.Converters"
+               Title="{Binding Title}"
+               CornerRadius="{StaticResource NexusCornerRadius}"
+               CloseButtonText="CLOSE"
+               DefaultButton="Close">
+
+    <ContentDialog.Resources>
+        <conv:NumberFormatConverter x:Key="Num"/>
+        <conv:LineStatusTextConverter x:Key="StatusText"/>
+        <conv:LineStatusBrushConverter x:Key="StatusBrush"/>
+    </ContentDialog.Resources>
+
+    <!-- Route "LineDetails" (LineDetailsModel, data = ProductionLine): read-only line readout. -->
+    <StackPanel Spacing="12" MinWidth="280">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{Binding Line.Status, Converter={StaticResource StatusBrush}}"/>
+            <TextBlock Text="{Binding Line.Status, Converter={StaticResource StatusText}}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{Binding Line.Status, Converter={StaticResource StatusBrush}}" VerticalAlignment="Center"/>
+        </StackPanel>
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Text="OUTPUT" Style="{StaticResource NexusStatusLabelStyle}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Style="{StaticResource NexusBodyStyle}"><Run Text="{Binding Line.OutputPercent, Converter={StaticResource Num}, ConverterParameter=F0}"/><Run Text="%"/></TextBlock>
+        </Grid>
+        <ProgressBar Value="{Binding Line.OutputPercent}" Style="{StaticResource NexusProgressBarStyle}"/>
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Text="TEMPERATURE" Style="{StaticResource NexusStatusLabelStyle}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Style="{StaticResource NexusBodyStyle}"><Run Text="{Binding Line.Temperature, Converter={StaticResource Num}, ConverterParameter=F1}"/><Run Text=" °C"/></TextBlock>
+        </Grid>
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Text="PRESSURE" Style="{StaticResource NexusStatusLabelStyle}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Style="{StaticResource NexusBodyStyle}"><Run Text="{Binding Line.Pressure, Converter={StaticResource Num}, ConverterParameter=F1}"/><Run Text=" bar"/></TextBlock>
+        </Grid>
+    </StackPanel>
+</ContentDialog>

@@ -38,4 +38,18 @@ internal sealed class PreviewNexusService(PreviewState state) : INexusService
     public ValueTask<IImmutableList<Alert>> GetRecentAlertsAsync(CancellationToken ct, int limit = 10) => List<Alert>(ct);
     public ValueTask<SystemSettings> GetSettingsAsync(CancellationToken ct) => Answer<SystemSettings>(default!, ct);
     public ValueTask<IImmutableList<User>> GetUsersAsync(CancellationToken ct) => List<User>(ct);
+    public ValueTask<NetworkConfig> GetNetworkConfigAsync(CancellationToken ct) => Answer<NetworkConfig>(default!, ct);
+    public ValueTask<ConnectionReport> GetConnectionReportAsync(CancellationToken ct) => Answer<ConnectionReport>(default!, ct);
+
+    // Actions answer the same way as reads, so a button clicked in a preview shows the same state.
+    public ValueTask<Batch> AddBatchAsync(string productName, int quantity, BatchPriority priority, CancellationToken ct) => Answer<Batch>(default!, ct);
+    public ValueTask<ProductionLine> ToggleLineAsync(string lineId, CancellationToken ct) => Answer<ProductionLine>(default!, ct);
+    public ValueTask<RestockResult<Material>> RestockMaterialsAsync(CancellationToken ct) => Answer(new RestockResult<Material>(ImmutableList<Material>.Empty, null, 0), ct);
+    public ValueTask<WorkOrder> AddWorkOrderAsync(string equipmentId, WorkOrderType type, int daysFromNow, string technicianName, CancellationToken ct) => Answer<WorkOrder>(default!, ct);
+    public ValueTask<IImmutableList<WorkOrder>> ScheduleServiceAsync(CancellationToken ct) => List<WorkOrder>(ct);
+    public ValueTask<RestockResult<SparePart>> RestockSparePartsAsync(CancellationToken ct) => Answer(new RestockResult<SparePart>(ImmutableList<SparePart>.Empty, null, 0), ct);
+    public ValueTask<bool> UpdateSettingsAsync(Func<SystemSettings, SystemSettings> change, CancellationToken ct) => Answer(false, ct);
+    public async ValueTask SaveNetworkConfigAsync(NetworkConfig config, CancellationToken ct) => await Answer(true, ct);
+    public ValueTask<ConnectionReport> TestConnectionAsync(CancellationToken ct) => Answer<ConnectionReport>(default!, ct);
+    public ValueTask<User> SaveUserAsync(User user, CancellationToken ct) => Answer(user, ct);
 }

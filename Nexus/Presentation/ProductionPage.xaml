@@ -3,6 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mvux="using:Uno.Extensions.Reactive.UI"
       xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
       xmlns:conv="using:Nexus.Converters"
       xmlns:models="using:Nexus.Models"
       Background="{ThemeResource NexusBackgroundPrimaryBrush}">
@@ -15,6 +16,8 @@
         <conv:StockStatusBrushConverter x:Key="StockBrush"/>
         <conv:LineStatusTextConverter x:Key="StatusText"/>
         <conv:LineStatusBrushConverter x:Key="StatusBrush"/>
+        <conv:LineControlTextConverter x:Key="ControlText"/>
+        <conv:EmptyToCollapsedConverter x:Key="EmptyToCollapsed"/>
     </Page.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -43,7 +46,7 @@
                                 <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusSuccessBrush}"/>
                                 <TextBlock x:Uid="Pages_Production_BatchQueue" Text="BATCH QUEUE" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Button Grid.Column="1" Content="+ NEW BATCH" Style="{StaticResource NexusGhostButtonStyle}"/>
+                            <Button Grid.Column="1" Content="+ NEW BATCH" Style="{StaticResource NexusGhostButtonStyle}" uen:Navigation.Request="!NewBatch"/>
                         </Grid>
                         <StackPanel>
                             <Grid ColumnSpacing="8" Margin="0,0,0,8">
@@ -171,8 +174,10 @@
                                 <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusWarningBrush}"/>
                                 <TextBlock Text="MATERIAL INVENTORY" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Button Grid.Column="1" Content="REORDER" Style="{StaticResource NexusGhostButtonStyle}"/>
+                            <Button Grid.Column="1" Content="REORDER" Style="{StaticResource NexusGhostButtonStyle}" Command="{Binding ReorderMaterials}"/>
                         </Grid>
+                        <TextBlock Text="{Binding InventoryStatus}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusSuccessBrush}"
+                                   TextWrapping="Wrap" Visibility="{Binding InventoryStatus, Converter={StaticResource EmptyToCollapsed}}"/>
                         <mvux:FeedView Source="{Binding Materials}" Style="{StaticResource NexusFeedViewStyle}" Tag="No materials are tracked yet.">
                             <mvux:FeedView.ValueTemplate>
                                 <DataTemplate>
@@ -265,8 +270,10 @@
                                                     </StackPanel>
                                                     <Grid ColumnSpacing="8">
                                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                        <Button Content="DETAILS" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Stretch"/>
-                                                        <Button Grid.Column="1" Content="CONTROL" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Stretch"/>
+                                                        <Button Content="DETAILS" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Stretch"
+                                                                uen:Navigation.Request="!LineDetails" uen:Navigation.Data="{Binding}"/>
+                                                        <Button Grid.Column="1" Content="{Binding Status, Converter={StaticResource ControlText}}" Style="{StaticResource NexusGhostButtonStyle}" HorizontalAlignment="Stretch"
+                                                                Command="{utu:AncestorBinding AncestorType=ItemsRepeater, Path=DataContext.Parent.ToggleLine}" CommandParameter="{Binding}"/>
                                                     </Grid>
                                                 </StackPanel>
                                             </Border>

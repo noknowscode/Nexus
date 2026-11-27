@@ -1,5 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:lvc="using:LiveChartsCore.SkiaSharpView.WinUI"
+                    xmlns:local="using:Nexus.Presentation">
 
     <!-- ============================================================ -->
     <!-- NEXUS console theme: brand brushes, semantic status colours, -->
@@ -28,15 +30,18 @@
             <Color x:Key="NexusSuccessAreaColor">#224ade80</Color>
             <Color x:Key="NexusInfoAreaColor">#2260a5fa</Color>
 
-            <!-- Brand surfaces / text / borders: aliases of the Material roles -->
-            <SolidColorBrush x:Key="NexusBackgroundPrimaryBrush" Color="{ThemeResource BackgroundColor}"/>
-            <SolidColorBrush x:Key="NexusBackgroundSecondaryBrush" Color="{ThemeResource SurfaceColor}"/>
-            <SolidColorBrush x:Key="NexusBackgroundTertiaryBrush" Color="{ThemeResource SurfaceVariantColor}"/>
-            <SolidColorBrush x:Key="NexusBorderPrimaryBrush" Color="{ThemeResource OutlineVariantColor}"/>
-            <SolidColorBrush x:Key="NexusBorderSecondaryBrush" Color="{ThemeResource OutlineColor}"/>
-            <SolidColorBrush x:Key="NexusTextPrimaryBrush" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="NexusTextSecondaryBrush" Color="{ThemeResource OnSurfaceVariantColor}"/>
-            <SolidColorBrush x:Key="NexusDangerBrush" Color="{ThemeResource ErrorColor}"/>
+            <!-- Brand surfaces / text / borders: aliases of the Material role brushes. StaticResource
+                 aliases, not new brushes with Color="{ThemeResource XColor}": on Uno 6.7 those keep the
+                 colour of the theme they were first resolved in, so a Dark -> Light switch at runtime
+                 (Studio's theme toggle) left primary text white on the light surfaces. -->
+            <StaticResource x:Key="NexusBackgroundPrimaryBrush" ResourceKey="BackgroundBrush"/>
+            <StaticResource x:Key="NexusBackgroundSecondaryBrush" ResourceKey="SurfaceBrush"/>
+            <StaticResource x:Key="NexusBackgroundTertiaryBrush" ResourceKey="SurfaceVariantBrush"/>
+            <StaticResource x:Key="NexusBorderPrimaryBrush" ResourceKey="OutlineVariantBrush"/>
+            <StaticResource x:Key="NexusBorderSecondaryBrush" ResourceKey="OutlineBrush"/>
+            <StaticResource x:Key="NexusTextPrimaryBrush" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="NexusTextSecondaryBrush" ResourceKey="OnSurfaceVariantBrush"/>
+            <StaticResource x:Key="NexusDangerBrush" ResourceKey="ErrorBrush"/>
 
             <!-- Nexus-specific brushes -->
             <SolidColorBrush x:Key="NexusTextTertiaryBrush" Color="{StaticResource NexusTextTertiaryColor}"/>
@@ -54,18 +59,18 @@
 
             <!-- TabBarItem lightweight styling: flat tabs, text tertiary -> secondary (hover) -> primary (selected) -->
             <SolidColorBrush x:Key="TabBarItemForeground" Color="{StaticResource NexusTextTertiaryColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundPointerOver" Color="{ThemeResource OnSurfaceVariantColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundPressed" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelected" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPointerOver" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <StaticResource x:Key="TabBarItemForegroundPointerOver" ResourceKey="OnSurfaceVariantBrush"/>
+            <StaticResource x:Key="TabBarItemForegroundPressed" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="TabBarItemForegroundSelected" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="TabBarItemForegroundSelectedPointerOver" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="TabBarItemForegroundSelectedPressed" ResourceKey="OnSurfaceBrush"/>
             <SolidColorBrush x:Key="TabBarItemForegroundDisabled" Color="{StaticResource NexusTextDisabledColor}"/>
             <SolidColorBrush x:Key="NavigationTabBarForeground" Color="{StaticResource NexusTextTertiaryColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundPointerOver" Color="{ThemeResource OnSurfaceVariantColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundPressed" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelected" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPointerOver" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <StaticResource x:Key="NavigationTabBarForegroundPointerOver" ResourceKey="OnSurfaceVariantBrush"/>
+            <StaticResource x:Key="NavigationTabBarForegroundPressed" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="NavigationTabBarForegroundSelected" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="NavigationTabBarForegroundSelectedPointerOver" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="NavigationTabBarForegroundSelectedPressed" ResourceKey="OnSurfaceBrush"/>
             <SolidColorBrush x:Key="NavigationTabBarForegroundDisabled" Color="{StaticResource NexusTextDisabledColor}"/>
         </ResourceDictionary>
 
@@ -83,14 +88,14 @@
             <Color x:Key="NexusSuccessAreaColor">#26136c36</Color>
             <Color x:Key="NexusInfoAreaColor">#261d5fc9</Color>
 
-            <SolidColorBrush x:Key="NexusBackgroundPrimaryBrush" Color="{ThemeResource BackgroundColor}"/>
-            <SolidColorBrush x:Key="NexusBackgroundSecondaryBrush" Color="{ThemeResource SurfaceColor}"/>
-            <SolidColorBrush x:Key="NexusBackgroundTertiaryBrush" Color="{ThemeResource SurfaceVariantColor}"/>
-            <SolidColorBrush x:Key="NexusBorderPrimaryBrush" Color="{ThemeResource OutlineVariantColor}"/>
-            <SolidColorBrush x:Key="NexusBorderSecondaryBrush" Color="{ThemeResource OutlineColor}"/>
-            <SolidColorBrush x:Key="NexusTextPrimaryBrush" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="NexusTextSecondaryBrush" Color="{ThemeResource OnSurfaceVariantColor}"/>
-            <SolidColorBrush x:Key="NexusDangerBrush" Color="{ThemeResource ErrorColor}"/>
+            <StaticResource x:Key="NexusBackgroundPrimaryBrush" ResourceKey="BackgroundBrush"/>
+            <StaticResource x:Key="NexusBackgroundSecondaryBrush" ResourceKey="SurfaceBrush"/>
+            <StaticResource x:Key="NexusBackgroundTertiaryBrush" ResourceKey="SurfaceVariantBrush"/>
+            <StaticResource x:Key="NexusBorderPrimaryBrush" ResourceKey="OutlineVariantBrush"/>
+            <StaticResource x:Key="NexusBorderSecondaryBrush" ResourceKey="OutlineBrush"/>
+            <StaticResource x:Key="NexusTextPrimaryBrush" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="NexusTextSecondaryBrush" ResourceKey="OnSurfaceVariantBrush"/>
+            <StaticResource x:Key="NexusDangerBrush" ResourceKey="ErrorBrush"/>
 
             <SolidColorBrush x:Key="NexusTextTertiaryBrush" Color="{StaticResource NexusTextTertiaryColor}"/>
             <SolidColorBrush x:Key="NexusSuccessBrush" Color="{StaticResource NexusSuccessColor}"/>
@@ -106,18 +111,18 @@
             </LinearGradientBrush>
 
             <SolidColorBrush x:Key="TabBarItemForeground" Color="{StaticResource NexusTextTertiaryColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundPointerOver" Color="{ThemeResource OnSurfaceVariantColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundPressed" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelected" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPointerOver" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="TabBarItemForegroundSelectedPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <StaticResource x:Key="TabBarItemForegroundPointerOver" ResourceKey="OnSurfaceVariantBrush"/>
+            <StaticResource x:Key="TabBarItemForegroundPressed" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="TabBarItemForegroundSelected" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="TabBarItemForegroundSelectedPointerOver" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="TabBarItemForegroundSelectedPressed" ResourceKey="OnSurfaceBrush"/>
             <SolidColorBrush x:Key="TabBarItemForegroundDisabled" Color="{StaticResource NexusTextDisabledColor}"/>
             <SolidColorBrush x:Key="NavigationTabBarForeground" Color="{StaticResource NexusTextTertiaryColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundPointerOver" Color="{ThemeResource OnSurfaceVariantColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundPressed" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelected" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPointerOver" Color="{ThemeResource OnSurfaceColor}"/>
-            <SolidColorBrush x:Key="NavigationTabBarForegroundSelectedPressed" Color="{ThemeResource OnSurfaceColor}"/>
+            <StaticResource x:Key="NavigationTabBarForegroundPointerOver" ResourceKey="OnSurfaceVariantBrush"/>
+            <StaticResource x:Key="NavigationTabBarForegroundPressed" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="NavigationTabBarForegroundSelected" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="NavigationTabBarForegroundSelectedPointerOver" ResourceKey="OnSurfaceBrush"/>
+            <StaticResource x:Key="NavigationTabBarForegroundSelectedPressed" ResourceKey="OnSurfaceBrush"/>
             <SolidColorBrush x:Key="NavigationTabBarForegroundDisabled" Color="{StaticResource NexusTextDisabledColor}"/>
         </ResourceDictionary>
 
@@ -382,6 +387,11 @@
         <Setter Property="Stroke" Value="{ThemeResource NexusBorderSecondaryBrush}"/>
         <Setter Property="StrokeThickness" Value="1"/>
         <Setter Property="StrokeDashArray" Value="3 3"/>
+    </Style>
+
+    <!-- Every LiveCharts chart redraws after load and theme changes (see Presentation/ChartThemeSync.cs) -->
+    <Style TargetType="lvc:CartesianChart">
+        <Setter Property="local:ChartThemeSync.IsEnabled" Value="True"/>
     </Style>
 
     <Style x:Key="NexusProgressBarStyle" TargetType="ProgressBar">

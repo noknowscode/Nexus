@@ -23,6 +23,32 @@ maintenance work orders, analytics charts and settings across five tabs, fed by 
 - **Industrial identity:** Space Grotesk and IBM Plex Mono, status pills, a pulsing connection dot, a live clock and a
   sliding tab underline.
 
+## Every control does something
+
+The mock service (`Services/MockNexusService.cs`) keeps the plant in memory for the session. Every change is sent as an
+MVUX `EntityMessage`, and each page's lists observe those messages, so a line stopped on Production shows as stopped on
+Overview and Analytics too. Forms open as `ContentDialog`s through Navigation Extensions (`Navigation.Request="!Route"`).
+The primary button stays disabled until the form is valid.
+
+| Page | Control | What it does |
+|---|---|---|
+| Shell | 5 tabs | Region navigation to the page; on phones the strip scrolls and the selected tab is brought into view |
+| Overview | VIEW ALL | Navigates to the Production tab (all lines as cards) |
+| Overview | COPY CSV (system log) | Copies the log to the clipboard as CSV and shows "N events copied" |
+| Production | + NEW BATCH | Dialog (product, quantity, priority, validated); QUEUE BATCH adds `B-2024-0NN` to the queue |
+| Production | REORDER | Restocks low materials through a purchase order (`PO-10NN received: …`) |
+| Production | DETAILS (line card) | Line details dialog for that line; CLOSE dismisses it |
+| Production | STOP / START / RELEASE (line card) | Stops a running line, starts a standby one, releases one from maintenance; Overview and Analytics follow |
+| Analytics | COPY CSV (line matrix) | Copies the line comparison matrix to the clipboard as CSV |
+| Maintenance | + NEW ORDER | Dialog (equipment, type, days, technician, validated); CREATE ORDER adds `WO-0NN` |
+| Maintenance | ORDER (spare parts) | Restocks low spare parts through a purchase order |
+| Maintenance | SCHEDULE SERVICE | Books a preventive order for each machine under 90% health without an open order and moves its next service date |
+| Settings | Automatic backup, Email alerts, Sound alerts | Save to the stored settings as they change ("Saved hh:mm:ss") |
+| Settings | SCADA address, port, database server + APPLY | Validated as you type (IPv4, 1–65535, host name); APPLY saves them |
+| Settings | TEST | Runs a connection test against the saved endpoint and updates status, latency, uptime and packets |
+| Settings | + ADD USER / EDIT | User dialog (name, email, role, active, validated); SAVE adds `U0NN` or updates the row |
+| Any panel | RETRY / RELOAD | Refreshes that panel's feed from the FeedView error and empty states |
+
 ## Theming
 
 Nexus follows the system theme (no forced `RequestedTheme`, no in-app toggle). Dark is the original near-black
@@ -36,14 +62,18 @@ console; Light is a steel-grey light console with darker accents so status text 
   the `Nexus*Style` type ramp (based on the Material styles) and the control styles. Pages use no hex colours and no
   font-size literals.
 - Colours used from C# (status converters, LiveCharts paints) come from the same dictionaries through
-  `Presentation/NexusThemeColors.cs` and are recoloured when the theme changes.
+  `Presentation/NexusThemeColors.cs` and are recoloured when the theme changes. `Presentation/ChartThemeSync.cs`
+  redraws each LiveCharts chart after it loads and after every theme change. LiveCharts 2.0.5 measures at most once per
+  frame and also measures on theme change, so a chart that changes theme while loading would otherwise keep its empty
+  default axes.
 
 ## Responsive layout
 
 Every page is a vertical scroller with no horizontal scroll, laid out with `{utu:Responsive}`: KPI cards are 2 x 2 on
 phones and narrow windows and one row from 800 px; paired panels stack below 800 px (Maintenance below 1080 px);
 tables keep a flexible first column and drop secondary columns on narrow widths. On phones the header and footer drop
-secondary labels and the tab strip scrolls sideways.
+secondary labels. Below 800 px the tab strip packs its labels, and on phones it scrolls sideways with the selected tab
+kept in view. The Toolkit's default breakpoints (600 / 800 / 1080) are used throughout.
 
 ![The Overview tab on a phone](.studiolive/screenshots/overview-dark-phone.png)
 ![The Production tab on a phone](.studiolive/screenshots/production-light-phone.png)
@@ -58,7 +88,7 @@ use `MockNexusService`.
 
 ![The Production tab](.studiolive/screenshots/production-light-desktop.png)
 
-The data is simulated in `Services/MockNexusService.cs`; nothing leaves the device.
+The data is simulated in `Services/MockNexusService.cs` and kept in memory for the session; nothing leaves the device.
 
 ## Built with
 

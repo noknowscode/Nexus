@@ -18,7 +18,7 @@ dotnet run --project Nexus/Nexus.csproj -f net10.0-desktop
 dotnet run --project Nexus/Nexus.csproj -f net10.0-browserwasm
 ```
 
-Mock data lives in `Services/MockNexusService.cs` behind `INexusService`. No backend; nothing to configure.
+Mock data lives in `Services/MockNexusService.cs` behind `INexusService`, held in memory for the session: every action (new batch, line start/stop, restock, work orders, settings, network config, users) changes it and is broadcast as an MVUX `EntityMessage`. No backend; nothing to configure. The root README lists every control and what it does.
 
 ## Target platforms
 
@@ -32,13 +32,14 @@ Mock data lives in `Services/MockNexusService.cs` behind `INexusService`. No bac
 - **MVUX** for the Model layer (`UnoFeatures: MVUX`).
 - `IHostBuilder` with `INexusService` → mock service registered as singleton.
 - **Region-based navigation (Uno.Extensions).** `Shell.xaml` is a bootstrap `ContentControl`; `MainPage.xaml` carries the chrome (header / tabs / content region / footer) with `uen:Region.Attached="True"` on the root grid and `uen:Region.Navigator="Visibility"` on the content area. Each `utu:TabBarItem` carries `uen:Region.Name="<RouteName>"` matching a nested `RouteMap`. Routes are registered in `App.xaml.cs:RegisterRoutes` with `ReactiveViewModelMappings.ViewModelMappings` so MVUX `Model` records bind through their generated bindable proxies. Default route: `/Main/Overview`.
-- Page code-behind is minimal: `InitializeComponent()` and `NexusThemeColors.Track(this)`; `AnalyticsPage` also re-applies chart series after a theme change. The framework wires each page's `DataContext` via the `ViewMap<Page, Model>` registration.
+- Page code-behind is minimal: `InitializeComponent()` and `NexusThemeColors.Track(this)`; `MainPage` also runs the clock, the connection pulse and keeps the selected tab in view. Charts are redrawn after load and theme changes by `ChartThemeSync` (implicit `CartesianChart` style). Forms are `ContentDialog` routes (`NewBatch`, `NewWorkOrder`, `UserEditor`, `LineDetails`). The framework wires each page's `DataContext` via the `ViewMap<Page, Model>` registration.
 
 ## Known limitations
 
 - **No mobile heads.** Desktop and WebAssembly only; `Platforms/Android` / `iOS` are not present.
 - **Localization covers the shell + signature panel titles, not the whole UI.** `Strings/en|es|fr|pt-BR/Resources.resw` carry 16 strings each — five tab labels (`Shell_Tab_*`), the brand subtitle, sys-time/connected/footer labels, and one panel title per page (e.g. `Pages_Overview_ProductionLines`). Table headers, mock-data row content, and template-internal text remain unlocalized.
-- **Phone tab strip scrolls.** Below 600 px the five tab labels do not fit, so the strip gets a minimum width and scrolls sideways; the selected tab is not scrolled into view automatically.
+- **Phone tab strip scrolls.** Below 600 px the five tab labels do not fit, so the strip scrolls sideways; the selected tab is brought into view.
+- **Dialogs follow the app theme.** A `ContentDialog` opens in the application theme; a theme set only on the window content (as the test harness does) does not reach it.
 - **Connection-dot pulse uses an explicit three-keyframe loop** (`AutoReverse` is not implemented on Skia desktop). `MainPage.xaml.cs:StartConnectionPulse` drives Opacity 1.0 -> 0.5 -> 1.0 over 2 s with `SineEase`, on a Storyboard with `RepeatBehavior=Forever`.
 
 ## Stack

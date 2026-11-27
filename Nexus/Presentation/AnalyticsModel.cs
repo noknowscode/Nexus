@@ -2,17 +2,31 @@ using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.Painting.Effects;
+using CommunityToolkit.Mvvm.Messaging;
 using Nexus.Services;
+using Uno.Extensions.Reactive.Messaging;
 
 namespace Nexus.Presentation;
 
-public partial record AnalyticsModel(INexusService Nexus)
+public partial record AnalyticsModel(INexusService Nexus, IMessenger Messenger)
 {
     // OEE / MTBF / MTTR / FPY headline metrics from the service.
     public IFeed<AnalyticsMetrics> Metrics => Feed.Async(Nexus.GetAnalyticsMetricsAsync);
 
-    // Per-line rows for the comparison matrix.
-    public IListFeed<ProductionLine> Lines => ListFeed.Async(Nexus.GetProductionLinesAsync);
+    // Per-line rows for the comparison matrix; follow line start/stop from the Production page.
+    public IListState<ProductionLine> Lines => ListState.Async(this, Nexus.GetProductionLinesAsync).Observe(Messenger, l => l.Id);
+
+    /// <summary>Outcome of the last COPY CSV, shown next to the matrix title.</summary>
+    public IState<string> ReportStatus => State.Value(this, () => string.Empty);
+
+    /// <summary>COPY CSV: puts the line comparison matrix on the clipboard as CSV.</summary>
+    public async ValueTask CopyReport(CancellationToken ct)
+    {
+        var lines = await Nexus.GetProductionLinesAsync(ct);
+        var rows = lines.Select(l => FormattableString.Invariant($"{l.Id},{l.Name},{l.Status},{l.OutputPercent:F0},{l.Temperature:F1},{l.Pressure:F1}"));
+        await ClipboardCsv.CopyAsync("line,name,status,output_percent,temp_c,pressure_bar", rows);
+        await ReportStatus.SetAsync($"{lines.Count} lines copied", ct);
+    }
 
     // Chart colours are theme resources (Styles/NexusTheme.xaml); NexusThemeColors recolours the
     // paints on theme change and AnalyticsPage redraws the charts.

@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Nexus.Presentation;
 using Uno.UI.HotDesign;
 
@@ -8,5 +9,5 @@ public sealed partial class AnalyticsPageEmptyPreview : Preview
 {
     public AnalyticsPageEmptyPreview() => this.InitializeComponent();
 
-    protected override object? LoadDataContext() => new AnalyticsViewModel(new PreviewNexusService(PreviewState.Empty));
+    protected override object? LoadDataContext() => new AnalyticsViewModel(new PreviewNexusService(PreviewState.Empty), new WeakReferenceMessenger());
 }

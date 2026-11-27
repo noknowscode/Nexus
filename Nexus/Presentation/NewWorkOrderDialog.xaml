@@ -1,0 +1,33 @@
+<ContentDialog x:Class="Nexus.Presentation.NewWorkOrderDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               Title="NEW WORK ORDER"
+               CornerRadius="{StaticResource NexusCornerRadius}"
+               PrimaryButtonText="CREATE ORDER"
+               CloseButtonText="CANCEL"
+               DefaultButton="Primary"
+               PrimaryButtonCommand="{Binding Save}"
+               IsPrimaryButtonEnabled="{Binding CanSave}">
+
+    <!-- Route "NewWorkOrder" (NewWorkOrderModel). CREATE ORDER runs Save; it is enabled only when the form is valid. -->
+    <StackPanel Spacing="12" MinWidth="280">
+        <StackPanel Spacing="8">
+            <TextBlock Text="EQUIPMENT" Style="{StaticResource NexusStatusLabelStyle}"/>
+            <ComboBox ItemsSource="{Binding EquipmentOptions}" DisplayMemberPath="Name" SelectedValuePath="Id"
+                  SelectedValue="{Binding EquipmentId, Mode=TwoWay}" PlaceholderText="Select equipment" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+        <StackPanel Spacing="8">
+            <TextBlock Text="TYPE" Style="{StaticResource NexusStatusLabelStyle}"/>
+            <ComboBox ItemsSource="{Binding Types}" SelectedItem="{Binding Type, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+        <StackPanel Spacing="8">
+            <TextBlock Text="SCHEDULE IN (DAYS)" Style="{StaticResource NexusStatusLabelStyle}"/>
+            <TextBox Text="{Binding DaysFromNow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource NexusTextBoxStyle}" InputScope="Number"/>
+        </StackPanel>
+        <StackPanel Spacing="8">
+            <TextBlock Text="TECHNICIAN" Style="{StaticResource NexusStatusLabelStyle}"/>
+            <TextBox Text="{Binding Technician, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource NexusTextBoxStyle}" PlaceholderText="e.g. J. Martinez"/>
+        </StackPanel>
+        <TextBlock Text="{Binding Error}" Style="{StaticResource NexusCaptionStyle}" Foreground="{ThemeResource NexusDangerBrush}" TextWrapping="Wrap"/>
+    </StackPanel>
+</ContentDialog>

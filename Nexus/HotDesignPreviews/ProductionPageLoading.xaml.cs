@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Nexus.Presentation;
 using Uno.UI.HotDesign;
 
@@ -8,5 +9,5 @@ public sealed partial class ProductionPageLoadingPreview : Preview
 {
     public ProductionPageLoadingPreview() => this.InitializeComponent();
 
-    protected override object? LoadDataContext() => new ProductionViewModel(new PreviewNexusService(PreviewState.Loading));
+    protected override object? LoadDataContext() => new ProductionViewModel(new PreviewNexusService(PreviewState.Loading), new WeakReferenceMessenger());
 }

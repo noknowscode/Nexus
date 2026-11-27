@@ -221,3 +221,39 @@ public sealed class UserStatusBrushConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, string language)
         => throw new NotSupportedException();
 }
+
+/// <summary>Collapses a status line while its text is empty.</summary>
+public sealed class EmptyToCollapsedConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, string language)
+        => string.IsNullOrEmpty(value as string) ? Visibility.Collapsed : Visibility.Visible;
+
+    public object ConvertBack(object value, Type targetType, object parameter, string language)
+        => throw new NotSupportedException();
+}
+
+/// <summary>Label of a line card's control button: STOP a running line, START a standby one, RELEASE one in maintenance.</summary>
+public sealed class LineControlTextConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, string language)
+        => value switch
+        {
+            LineStatus.Active => "STOP",
+            LineStatus.Standby => "START",
+            LineStatus.Maintenance => "RELEASE",
+            _ => string.Empty
+        };
+
+    public object ConvertBack(object value, Type targetType, object parameter, string language)
+        => throw new NotSupportedException();
+}
+
+/// <summary>Maps a pass/fail flag to the success or danger status brush.</summary>
+public sealed class OkBrushConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, string language)
+        => TrendBrushConverter.Brush(value is true ? "NexusSuccessColor" : "NexusDangerColor");
+
+    public object ConvertBack(object value, Type targetType, object parameter, string language)
+        => throw new NotSupportedException();
+}

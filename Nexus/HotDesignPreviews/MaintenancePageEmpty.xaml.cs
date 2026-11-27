@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Nexus.Presentation;
 using Uno.UI.HotDesign;
 
@@ -8,5 +9,5 @@ public sealed partial class MaintenancePageEmptyPreview : Preview
 {
     public MaintenancePageEmptyPreview() => this.InitializeComponent();
 
-    protected override object? LoadDataContext() => new MaintenanceViewModel(new PreviewNexusService(PreviewState.Empty));
+    protected override object? LoadDataContext() => new MaintenanceViewModel(new PreviewNexusService(PreviewState.Empty), new WeakReferenceMessenger());
 }

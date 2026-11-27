@@ -1,0 +1,28 @@
+<ContentDialog x:Class="Nexus.Presentation.NewBatchDialog"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               Title="NEW BATCH"
+               CornerRadius="{StaticResource NexusCornerRadius}"
+               PrimaryButtonText="QUEUE BATCH"
+               CloseButtonText="CANCEL"
+               DefaultButton="Primary"
+               PrimaryButtonCommand="{Binding Save}"
+               IsPrimaryButtonEnabled="{Binding CanSave}">
+
+    <!-- Route "NewBatch" (NewBatchModel). QUEUE BATCH runs Save; it is enabled only when the form is valid. -->
+    <StackPanel Spacing="12" MinWidth="280">
+        <StackPanel Spacing="8">
+            <TextBlock Text="PRODUCT" Style="{StaticResource NexusStatusLabelStyle}"/>
+            <TextBox Text="{Binding ProductName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource NexusTextBoxStyle}" PlaceholderText="e.g. Valve Housing Set"/>
+        </StackPanel>
+        <StackPanel Spacing="8">
+            <TextBlock Text="QUANTITY" Style="{StaticResource NexusStatusLabelStyle}"/>
+            <TextBox Text="{Binding Quantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource NexusTextBoxStyle}" InputScope="Number"/>
+        </StackPanel>
+        <StackPanel Spacing="8">
+            <TextBlock Text="PRIORITY" Style="{StaticResource NexusStatusLabelStyle}"/>
+            <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+        <TextBlock Text="{Binding Error}" Style="{StaticResource NexusCaptionStyle}" Foreground="{ThemeResource NexusDangerBrush}" TextWrapping="Wrap"/>
+    </StackPanel>
+</ContentDialog>

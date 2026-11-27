@@ -2,7 +2,7 @@
   "$schema": "https://schemas.platform.uno/sample/v1",
   "id": "nexus",
   "displayName": "Nexus",
-  "description": "Nexus is an industrial SCADA-style monitoring console for Uno Platform. Five tabs under one header and footer (Overview, Production, Analytics, Maintenance and Settings) show KPIs with sparklines, production lines, a batch queue, shift progress, material and spare-part stock, maintenance work orders, equipment health, OEE metrics and a 7-day production trend. Each page has an MVUX model whose feeds come from a mock service and are shown in FeedViews with progress, error, empty and value states; a Toolkit TabBar drives region navigation. The Analytics charts use LiveCharts 2, the Overview sparklines are plain XAML shapes, and the look (Space Grotesk, IBM Plex Mono) comes from a Material palette plus one theme dictionary. It uses MVUX, Navigation Extensions, the Toolkit and Material. It follows the system theme with a dark console and a light console, lays out from phone to wide desktop, and runs on desktop and WebAssembly.",
+  "description": "Nexus is an industrial SCADA-style monitoring console for Uno Platform. Five tabs under one header and footer (Overview, Production, Analytics, Maintenance and Settings) show KPIs with sparklines, production lines, a batch queue, shift progress, material and spare-part stock, maintenance work orders, equipment health, OEE metrics and a 7-day production trend. Each page has an MVUX model whose feeds come from a mock service and are shown in FeedViews with progress, error, empty and value states; a Toolkit TabBar drives region navigation. The Analytics charts use LiveCharts 2, the Overview sparklines are plain XAML shapes, and the look (Space Grotesk, IBM Plex Mono) comes from a Material palette plus one theme dictionary. It uses MVUX, Navigation Extensions, the Toolkit and Material. It follows the system theme with a dark console and a light console, lays out from phone to wide desktop, and runs on desktop and WebAssembly. Every control does something real: new batches and work orders come from forms in dialogs, lines start and stop, REORDER/ORDER restock through purchase orders, SCHEDULE SERVICE books preventive orders, settings save, the network form validates and applies, TEST runs a connection test, users can be added and edited, and COPY CSV puts tables on the clipboard.",
   "platforms": [
     "desktop",
     "wasm"
@@ -32,7 +32,8 @@
       "LiveCharts 2 line charts bound from an MVUX model, next to sparklines drawn with plain XAML shapes",
       "A branded Material palette (Light and Dark) with Nexus brushes, tokens and type ramp in one theme dictionary, following the system theme",
       "Chrome details in code-behind: a live clock and a keyframed connection pulse",
-      "Responsive layouts with utu:Responsive from phone to wide desktop, and Hot Design previews for every page state"
+      "Responsive layouts with utu:Responsive from phone to wide desktop, and Hot Design previews for every page state",
+      "Every button, toggle and text box acts on a stateful mock service: dialog forms through Navigation Extensions, MVUX commands and entity messaging keep all pages in sync"
     ],
     "tags": [
       "mvux",
@@ -45,7 +46,9 @@
       "theming",
       "localization",
       "responsive",
-      "webassembly"
+      "webassembly",
+      "messaging",
+      "dialogs"
     ]
   }
 }

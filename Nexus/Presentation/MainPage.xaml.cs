@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Media.Animation;
+using Uno.Toolkit.UI;
 
 namespace Nexus.Presentation;
 
@@ -22,6 +23,11 @@ public sealed partial class MainPage : Page
 
         StartConnectionPulse();
     }
+
+    // On phones the tab strip scrolls sideways (MainPage.xaml); keep the selected tab in view,
+    // whether it was tapped or selected by navigation.
+    private void OnTabSelectionChanged(TabBar sender, TabBarSelectionChangedEventArgs args) =>
+        (sender.ContainerFromItem(sender.SelectedItem) as UIElement ?? sender.SelectedItem as UIElement)?.StartBringIntoView();
 
     // Brief 05: the live connection dot pulses opacity 1 -> 0.5 -> 1 over 2s, ease-in-out, forever.
     // Explicit three-keyframe loop because Timeline.AutoReverse is not implemented on Skia desktop.

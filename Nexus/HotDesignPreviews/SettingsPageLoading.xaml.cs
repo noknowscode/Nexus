@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Nexus.Presentation;
 using Uno.UI.HotDesign;
 
@@ -8,5 +9,5 @@ public sealed partial class SettingsPageLoadingPreview : Preview
 {
     public SettingsPageLoadingPreview() => this.InitializeComponent();
 
-    protected override object? LoadDataContext() => new SettingsViewModel(new PreviewNexusService(PreviewState.Loading));
+    protected override object? LoadDataContext() => new SettingsViewModel(new PreviewNexusService(PreviewState.Loading), new WeakReferenceMessenger());
 }

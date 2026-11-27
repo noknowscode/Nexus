@@ -14,6 +14,7 @@
         <conv:TrendBrushConverter x:Key="TrendBrush"/>
         <conv:LineStatusTextConverter x:Key="StatusText"/>
         <conv:LineStatusBrushConverter x:Key="StatusBrush"/>
+        <conv:EmptyToCollapsedConverter x:Key="EmptyToCollapsed"/>
     </Page.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -250,8 +251,10 @@
                             <Ellipse Style="{StaticResource NexusStatusDotStyle}" Fill="{ThemeResource NexusInfoBrush}"/>
                             <TextBlock Text="LINE COMPARISON MATRIX" Style="{StaticResource NexusPanelTitleStyle}" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
-                        <Button Grid.Column="1" Content="EXPORT REPORT" Style="{StaticResource NexusGhostButtonStyle}"/>
+                        <Button Grid.Column="1" Content="COPY CSV" Style="{StaticResource NexusGhostButtonStyle}" Command="{Binding CopyReport}"/>
                     </Grid>
+                    <TextBlock Text="{Binding ReportStatus}" Style="{StaticResource NexusStatusLabelStyle}" Foreground="{ThemeResource NexusSuccessBrush}"
+                               TextWrapping="Wrap" Visibility="{Binding ReportStatus, Converter={StaticResource EmptyToCollapsed}}"/>
                     <StackPanel>
                         <Grid ColumnSpacing="8" Margin="0,0,0,8">
                             <Grid.ColumnDefinitions>
